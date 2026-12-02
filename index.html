@@ -225,7 +225,6 @@
     #gatefold.phase-untie .ribbon-band-left { transform: translate3d(-105%, -50%, 0); opacity: 0; }
     #gatefold.phase-untie .ribbon-band-right { transform: translate3d(105%, -50%, 0); opacity: 0; }
 
-    /* Stabilized Bow Handle (No jitter/shaking on mobile) */
     #bow-handle {
       position: absolute;
       top: 50%;
@@ -620,7 +619,7 @@
     </div>
   </div>
 
-  <!-- STABILIZED FLOATING CORNER CONTROLS (NO BACKDROP-BLUR JITTER ON MOBILE) -->
+  <!-- STABILIZED FLOATING CORNER CONTROLS -->
   <div id="floating-controls" class="fixed top-[16px] right-[16px] z-[100] flex items-center gap-2">
     <button id="music-toggle-btn" type="button" aria-label="Toggle Wedding Piano music" title="Wedding Piano" class="h-9 px-3.5 rounded-full bg-ivory/95 border border-gold/55 shadow-sm flex items-center gap-2 text-velvet hover:border-gold transition-colors">
       <span id="music-wave-icon" class="inline-flex items-end justify-center gap-[3px] h-3.5 w-4 text-gold-dark shrink-0" aria-hidden="true">
@@ -958,9 +957,7 @@
 
       const $ = (id) => document.getElementById(id);
 
-      // LIM INN DIN EGEN GOOGLE APPS SCRIPT NETTAPP-URL HER:
       const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyIQZ1yZPiRH3TENecEboz6UTykjWUrQZ7Oy9Tp4HcfDOja5OT_ptPBGADBRKGzPw8E0w/exec";
-
 
       const CONFIG = {
         eventDateISO: "2026-12-30T12:00:00+05:00",
@@ -1265,7 +1262,6 @@
           }, 1000);
         }
 
-        // Lightweight scroll progress bar (desktop only to keep mobile 60fps smooth)
         const progressThread = $("scroll-progress-thread");
         let scrollTicking = false;
         function onScrollFrame() {
@@ -1511,7 +1507,7 @@
           });
         }
 
-        // COUNTDOWN (NO REFLOW JITTER)
+        // COUNTDOWN
         const targetMs = new Date(CONFIG.eventDateISO).getTime();
         const pad = (n) => String(n).padStart(2, "0");
 
@@ -1674,14 +1670,6 @@
             if (!name) {
               if (rsvpErrorBox) {
                 rsvpErrorBox.textContent = DICT[currentLang].err_required;
-                rsvpErrorBox.classList.remove("hidden");
-              }
-              return;
-            }
-
-            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "DIN_GOOGLE_SCRIPT_URL_HER") {
-              if (rsvpErrorBox) {
-                rsvpErrorBox.textContent = "Google Script URL is not configured yet.";
                 rsvpErrorBox.classList.remove("hidden");
               }
               return;
