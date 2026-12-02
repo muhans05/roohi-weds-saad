@@ -388,24 +388,16 @@
       vertical-align: bottom;
     }
 
-    @keyframes waveBar {
-      0%, 100% { transform: scaleY(0.35) translateZ(0); }
-      50% { transform: scaleY(1) translateZ(0); }
+    .rsvp-input {
+      background-color: #FFFFFF;
+      border: 1.5px solid rgba(158, 120, 50, 0.45);
+      border-radius: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .music-playing .wave-1 { animation: waveBar 0.9s ease-in-out infinite; }
-    .music-playing .wave-2 { animation: waveBar 0.75s ease-in-out 0.18s infinite; }
-    .music-playing .wave-3 { animation: waveBar 1.05s ease-in-out 0.32s infinite; }
-
-    .editorial-input {
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(158, 120, 50, 0.44);
-      border-radius: 0;
-      transition: border-color 0.25s ease;
-    }
-    .editorial-input:focus {
+    .rsvp-input:focus {
       outline: none;
-      border-bottom-color: #2D0712;
+      border-color: #2D0712;
+      box-shadow: 0 0 0 3px rgba(45, 7, 18, 0.08);
     }
 
     html[lang="ur"] body { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; }
@@ -429,7 +421,7 @@
 <body class="gate-locked font-serif antialiased selection:bg-velvet selection:text-ivory">
 
   <!-- HIDDEN NATIVE HTML5 MP4 AUDIO TRACK -->
-  <video id="bgMusicMedia" src="./video_1.mp4" playsinline loop preload="auto" style="display:none" aria-hidden="true"></video>
+  <video id="bgMusicMedia" src="./video_1.mp4" playsinline webkit-playsinline loop preload="auto" style="display:none" aria-hidden="true"></video>
 
   <!-- SOFT DAYLIGHT SHADOW VEIL OVER HERO -->
   <div id="daylight-veil" aria-hidden="true"></div>
@@ -619,14 +611,21 @@
     </div>
   </div>
 
-  <!-- STABILIZED FLOATING CORNER CONTROLS -->
+  <!-- STABILIZED FLOATING CORNER CONTROLS (ZERO-LAG STATIC SOUND ICON) -->
   <div id="floating-controls" class="fixed top-[16px] right-[16px] z-[100] flex items-center gap-2">
     <button id="music-toggle-btn" type="button" aria-label="Toggle Wedding Piano music" title="Wedding Piano" class="h-9 px-3.5 rounded-full bg-ivory/95 border border-gold/55 shadow-sm flex items-center gap-2 text-velvet hover:border-gold transition-colors">
-      <span id="music-wave-icon" class="inline-flex items-end justify-center gap-[3px] h-3.5 w-4 text-gold-dark shrink-0" aria-hidden="true">
-        <span class="wave-1 w-[2px] h-full bg-current rounded-full origin-bottom"></span>
-        <span class="wave-2 w-[2px] h-full bg-current rounded-full origin-bottom"></span>
-        <span class="wave-3 w-[2px] h-full bg-current rounded-full origin-bottom"></span>
-      </span>
+      <!-- Sound ON icon -->
+      <svg id="icon-sound-on" class="hidden w-4 h-4 text-gold-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <!-- Sound OFF icon -->
+      <svg id="icon-sound-off" class="w-4 h-4 text-velvet/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
       <span class="hidden sm:inline i18n-text font-sans text-[10px] font-medium tracking-[0.14em] uppercase" data-i18n="music_label">Wedding Piano</span>
     </button>
     <button id="lang-toggle" type="button" class="h-9 px-3.5 rounded-full bg-ivory/95 border border-gold/55 shadow-sm text-velvet font-sans text-[11px] font-medium tracking-[0.12em] hover:border-gold transition-colors">
@@ -795,7 +794,7 @@
         </p>
 
         <p class="scroll-reveal delay-2 i18n-text font-serif italic text-champagne text-xl sm:text-2xl leading-relaxed" data-i18n="verse_trans">
-          “And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts.”
+          “And one of His signs is that He created for you spouses from among yourselves so that you may find comfort in them. And He has placed between you compassion and mercy.”
         </p>
 
         <p class="scroll-reveal delay-3 font-sans text-[10px] tracking-[0.28em] uppercase text-gold-light/70">
@@ -862,77 +861,74 @@
       </div>
     </section>
 
-    <!-- CHAPTER 4 — PRIVATE RSVP (UNLIMITED GOOGLE SHEETS, HOST-ONLY) -->
+    <!-- CHAPTER 4 — PRIVATE RSVP (HIGH-READABILITY CARD, GOOGLE SHEETS) -->
     <section id="chapter-rsvp" class="bg-ivory py-20 sm:py-28 px-5 sm:px-10">
-      <div class="max-w-xl mx-auto space-y-8">
-        <div class="scroll-reveal text-center space-y-2">
-          <p class="i18n-text font-sans text-[10px] font-medium tracking-[0.28em] uppercase text-gold-dark" data-i18n="rsvp_eyebrow">
-            Kindly Respond
-          </p>
-          <h2 class="i18n-text font-serif text-velvet text-4xl sm:text-5xl font-semibold" data-i18n="rsvp_title">
-            RSVP
-          </h2>
-          <p class="i18n-text font-serif text-ink/75 text-lg leading-relaxed" data-i18n="rsvp_sub">
-            Please let us know if you will be able to join us. Your response is sent privately to the host family.
-          </p>
+      <div class="max-w-xl mx-auto">
+        <div class="scroll-reveal bg-white/85 border border-gold/35 rounded-2xl shadow-sm p-6 sm:p-10 space-y-7">
+          <div class="text-center space-y-2">
+            <p class="i18n-text font-sans text-xs font-semibold tracking-[0.22em] uppercase text-gold-dark" data-i18n="rsvp_eyebrow">
+              Kindly Respond
+            </p>
+            <h2 class="i18n-text font-serif text-velvet text-4xl sm:text-5xl font-semibold" data-i18n="rsvp_title">
+              RSVP
+            </h2>
+            <p class="i18n-text font-sans text-ink/85 text-sm sm:text-base leading-relaxed pt-1" data-i18n="rsvp_sub">
+              Please let us know if you will be able to join us. Your response is sent privately to the host family.
+            </p>
+          </div>
+
+          <form id="rsvp-form" class="space-y-5" novalidate>
+            <div>
+              <label for="guest-name" class="i18n-text block font-sans text-xs sm:text-sm font-semibold text-velvet mb-1.5" data-i18n="lbl_name">
+                Full Name / Family Name *
+              </label>
+              <input id="guest-name" name="name" type="text" required class="rsvp-input w-full px-3.5 py-3 font-sans text-base text-ink placeholder:text-ink/45" data-i18n-placeholder="ph_name" placeholder="e.g., The Khan Family" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="guest-attendance" class="i18n-text block font-sans text-xs sm:text-sm font-semibold text-velvet mb-1.5" data-i18n="lbl_att">
+                  Attendance *
+                </label>
+                <select id="guest-attendance" name="attendance" class="rsvp-input w-full px-3.5 py-3 font-sans text-base text-ink">
+                  <option value="Joyfully Accepts" class="i18n-text" data-i18n="opt_yes">Joyfully Accepts</option>
+                  <option value="Regretfully Declines" class="i18n-text" data-i18n="opt_no">Regretfully Declines</option>
+                </select>
+              </div>
+              <div>
+                <label for="guest-count" class="i18n-text block font-sans text-xs sm:text-sm font-semibold text-velvet mb-1.5" data-i18n="lbl_guests">
+                  Number of Guests (1–10) *
+                </label>
+                <input id="guest-count" name="guests" type="number" min="1" max="10" value="2" class="rsvp-input w-full px-3.5 py-3 font-sans text-base text-ink" />
+              </div>
+            </div>
+
+            <div>
+              <label for="guest-dua" class="i18n-text block font-sans text-xs sm:text-sm font-semibold text-velvet mb-1.5" data-i18n="lbl_dua">
+                Optional Blessing / Dua for Roohi &amp; Saad
+              </label>
+              <textarea id="guest-dua" name="message" rows="3" class="rsvp-input w-full px-3.5 py-3 font-sans text-base text-ink placeholder:text-ink/45 resize-none" data-i18n-placeholder="ph_dua" placeholder="Share your heartfelt prayers..."></textarea>
+            </div>
+
+            <div id="rsvp-error-box" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-700/30 text-red-900 font-sans text-sm"></div>
+            <div id="rsvp-success-box" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-700/30 text-emerald-950 font-sans text-sm sm:text-base font-medium text-center"></div>
+
+            <div class="pt-2">
+              <button id="rsvp-submit-btn" type="submit" class="i18n-text w-full py-3.5 rounded-full bg-velvet text-ivory font-sans text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase hover:bg-velvet-mid transition-colors" data-i18n="btn_rsvp">
+                Confirm Attendance
+              </button>
+            </div>
+          </form>
         </div>
-
-        <form id="rsvp-form" class="scroll-reveal delay-1 space-y-6 pt-2" novalidate>
-          <div>
-            <label for="guest-name" class="i18n-text block font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-gold-dark mb-1" data-i18n="lbl_name">
-              Full Name / Family Name *
-            </label>
-            <input id="guest-name" name="name" type="text" required class="editorial-input w-full py-2.5 font-serif text-xl text-velvet" data-i18n-placeholder="ph_name" placeholder="e.g., The Khan Family" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <label for="guest-attendance" class="i18n-text block font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-gold-dark mb-1" data-i18n="lbl_att">
-                Attendance *
-              </label>
-              <select id="guest-attendance" name="attendance" class="editorial-input w-full py-2.5 font-serif text-lg text-velvet bg-transparent">
-                <option value="Joyfully Accepts" class="i18n-text" data-i18n="opt_yes">Joyfully Accepts</option>
-                <option value="Regretfully Declines" class="i18n-text" data-i18n="opt_no">Regretfully Declines</option>
-              </select>
-            </div>
-            <div>
-              <label for="guest-count" class="i18n-text block font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-gold-dark mb-1" data-i18n="lbl_guests">
-                Number of Guests (1–10) *
-              </label>
-              <input id="guest-count" name="guests" type="number" min="1" max="10" value="2" class="editorial-input w-full py-2.5 font-serif text-xl text-velvet" />
-            </div>
-          </div>
-
-          <div>
-            <label for="guest-dua" class="i18n-text block font-sans text-[10px] font-semibold tracking-[0.2em] uppercase text-gold-dark mb-1" data-i18n="lbl_dua">
-              Optional Blessing / Dua for Roohi &amp; Saad
-            </label>
-            <textarea id="guest-dua" name="message" rows="3" class="editorial-input w-full py-2 font-serif text-lg text-velvet resize-none" data-i18n-placeholder="ph_dua" placeholder="Share your heartfelt prayers..."></textarea>
-          </div>
-
-          <div id="rsvp-error-box" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-700/30 text-red-900 font-sans text-xs"></div>
-          <div id="rsvp-success-box" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-700/30 text-emerald-950 font-serif text-lg text-center"></div>
-
-          <div class="text-center pt-2">
-            <button id="rsvp-submit-btn" type="submit" class="i18n-text w-full sm:w-auto px-10 py-3.5 rounded-full bg-velvet text-ivory font-sans text-[11px] font-semibold tracking-[0.2em] uppercase hover:bg-velvet-mid transition-colors" data-i18n="btn_rsvp">
-              Confirm Attendance
-            </button>
-          </div>
-        </form>
       </div>
     </section>
 
     <!-- REFINED EDITORIAL FOOTER -->
-    <footer class="bg-linen border-t border-gold/25 py-14 px-5 sm:px-10 text-center space-y-5">
+    <footer class="bg-linen border-t border-gold/25 py-12 px-5 sm:px-10 text-center space-y-2">
       <p class="font-cinzel text-velvet text-2xl sm:text-3xl tracking-[0.3em]">R &amp; S</p>
       <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-gold-dark">
         Lahore &middot; December 30, 2026
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <button id="share-wa-btn" type="button" class="i18n-text px-5 py-2 rounded-full bg-velvet text-ivory font-sans text-[10px] font-medium tracking-[0.16em] uppercase hover:bg-velvet-mid transition-colors" data-i18n="btn_share_wa">
-          Share on WhatsApp
-        </button>
-      </div>
     </footer>
   </main>
 
@@ -973,7 +969,7 @@
         ],
         music: {
           src: "./video_1.mp4",
-          defaultVolume: 0.55
+          defaultVolume: 0.65
         }
       };
 
@@ -1017,7 +1013,7 @@
           cd_done: "Alhamdulillah! The Baraat Celebration Has Begun.",
           scroll_explore: "Scroll to explore",
           blessing_eyebrow: "The Sacred Union",
-          verse_trans: "“And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility with them, and He has put love and mercy between your hearts.”",
+          verse_trans: "“And one of His signs is that He created for you spouses from among yourselves so that you may find comfort in them. And He has placed between you compassion and mercy.”",
           ceremony_eyebrow: "Ceremony Programme",
           ceremony_title: "The Baraat",
           venue_eyebrow: "Location & Directions",
@@ -1041,11 +1037,9 @@
           err_required: "Please enter your full name or family name.",
           err_send: "Could not send your response right now. Please try again.",
           rsvp_success: "JazakAllah Khair! Your response has been received privately by the host family.",
-          btn_share_wa: "Share on WhatsApp",
           png_save_title: "Ready to Save",
           png_ios_hint: "If download did not start automatically on iPhone or WhatsApp, press and hold the image above to save it to Photos.",
           toast_ics: "Calendar (.ics) downloaded",
-          wa_share: "Assalam-o-Alaikum! You are cordially invited to the Baraat of Roohi & Saad on Wednesday, December 30, 2026 at 12:00 PM at Pearl Palace Event Complex, Main Maulana Shaukat Ali Road, Sector A1, Lahore.",
           ics_summary: "Baraat of Roohi & Saad",
           ics_desc: "On behalf of the late Akhtar Mehmood, his sons cordially invite you to grace the auspicious occasion of the Baraat of their beloved sister."
         },
@@ -1093,11 +1087,9 @@
           err_required: "براہِ کرم اپنا نام یا خاندان کا نام درج کریں۔",
           err_send: "اس وقت جواب نہیں بھیجا جا سکا۔ براہِ کرم دوبارہ کوشش کریں۔",
           rsvp_success: "جزاک اللہ خیر! آپ کا جواب میزبان خاندان کو موصول ہو گیا ہے۔",
-          btn_share_wa: "واٹس ایپ پر شیئر کریں",
           png_save_title: "محفوظ کرنے کے لیے تیار",
           png_ios_hint: "اگر آئی فون یا واٹس ایپ میں ڈاؤن لوڈ خود شروع نہ ہو تو تصویر کو دبا کر رکھیں اور محفوظ کریں۔",
           toast_ics: "کیلنڈر فائل ڈاؤن لوڈ ہو گئی",
-          wa_share: "السلام علیکم! آپ کو بدھ 30 دسمبر 2026 کو دوپہر 12:00 بجے پرل پیلس ایونٹ کمپلیکس، لاہور میں روحی اور سعد کی بارات میں شرکت کی دعوت دی جاتی ہے۔",
           ics_summary: "روحی اور سعد کی بارات",
           ics_desc: "مرحوم اختر محمود کی جانب سے ان کے صاحبزادگان آپ کو اپنی عزیز بہن کی بارات میں شرکت کی دعوت دیتے ہیں۔"
         }
@@ -1105,123 +1097,56 @@
 
       let currentLang = "en";
 
-      // MUSIC ENGINE
-      let isMusicPlaying = false;
-      let usingPianoFallback = false;
-      let fadeTimer = null;
-      let audioCtx = null;
-      let pianoMasterGain = null;
-      let pianoLoopTimer = null;
+      // =========================================================================
+      // RELIABLE SINGLE-TAP MUSIC ENGINE (SYNCED DIRECTLY TO <video> STATE)
+      // =========================================================================
+      let userPausedMusic = false;
 
       function updateMusicUI() {
+        const media = $("bgMusicMedia");
+        const onIcon = $("icon-sound-on");
+        const offIcon = $("icon-sound-off");
         const btn = $("music-toggle-btn");
-        if (!btn) return;
-        btn.classList.toggle("music-playing", isMusicPlaying);
-        btn.style.opacity = isMusicPlaying ? "1" : "0.7";
+        const playing = Boolean(media && !media.paused && !media.ended);
+        if (onIcon) onIcon.classList.toggle("hidden", !playing);
+        if (offIcon) offIcon.classList.toggle("hidden", playing);
+        if (btn) btn.style.opacity = playing ? "1" : "0.78";
       }
 
-      function fadeMediaVolume(media, fromVol, toVol, durationMs, onDone) {
-        clearInterval(fadeTimer);
-        const steps = 16;
-        const stepMs = Math.max(20, Math.floor(durationMs / steps));
-        let step = 0;
-        media.volume = Math.max(0, Math.min(1, fromVol));
-        fadeTimer = setInterval(() => {
-          step++;
-          const val = fromVol + (toVol - fromVol) * (step / steps);
-          media.volume = Math.max(0, Math.min(1, val));
-          if (step >= steps) {
-            clearInterval(fadeTimer);
-            if (onDone) onDone();
-          }
-        }, stepMs);
-      }
-
-      function startWarmPianoFallback() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          if (!audioCtx) audioCtx = new AudioCtx();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          if (!pianoMasterGain) {
-            pianoMasterGain = audioCtx.createGain();
-            pianoMasterGain.connect(audioCtx.destination);
-          }
-          pianoMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-          pianoMasterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          pianoMasterGain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 1.2);
-
-          const chords = [
-            [293.66, 369.99, 440.00, 554.37],
-            [246.94, 293.66, 369.99, 440.00],
-            [196.00, 246.94, 293.66, 369.99],
-            [220.00, 277.18, 329.63, 493.88]
-          ];
-          let idx = 0;
-
-          const playMeasure = () => {
-            if (!isMusicPlaying || !usingPianoFallback || !audioCtx) return;
-            const notes = chords[idx % chords.length];
-            idx++;
-            notes.forEach((freq, i) => {
-              const t0 = audioCtx.currentTime + i * 0.34;
-              const osc = audioCtx.createOscillator();
-              const g = audioCtx.createGain();
-              osc.type = "triangle";
-              osc.frequency.setValueAtTime(freq, t0);
-              g.gain.setValueAtTime(0.0001, t0);
-              g.gain.linearRampToValueAtTime(0.28, t0 + 0.05);
-              g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.8);
-              osc.connect(g);
-              g.connect(pianoMasterGain);
-              osc.start(t0);
-              osc.stop(t0 + 2.9);
-            });
-          };
-
-          usingPianoFallback = true;
-          isMusicPlaying = true;
-          updateMusicUI();
-          playMeasure();
-          clearInterval(pianoLoopTimer);
-          pianoLoopTimer = setInterval(playMeasure, 3000);
-        } catch {}
-      }
-
-      function stopWarmPianoFallback() {
-        clearInterval(pianoLoopTimer);
-        usingPianoFallback = false;
-        if (pianoMasterGain && audioCtx) {
-          pianoMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-          pianoMasterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
-        }
-      }
-
-      async function startMusic() {
+      function playMusicNow() {
         const media = $("bgMusicMedia");
-        stopWarmPianoFallback();
-        if (!media) { startWarmPianoFallback(); return; }
+        if (!media) return;
+        userPausedMusic = false;
         try {
-          media.volume = 0;
-          await media.play();
-          isMusicPlaying = true;
-          usingPianoFallback = false;
-          updateMusicUI();
-          fadeMediaVolume(media, 0, CONFIG.music.defaultVolume, 1000);
+          media.muted = false;
+          media.volume = CONFIG.music.defaultVolume;
+          const p = media.play();
+          if (p && typeof p.then === "function") {
+            p.then(updateMusicUI).catch(updateMusicUI);
+          } else {
+            updateMusicUI();
+          }
         } catch {
-          startWarmPianoFallback();
+          updateMusicUI();
         }
       }
 
-      function stopMusic() {
+      function pauseMusicNow() {
         const media = $("bgMusicMedia");
-        isMusicPlaying = false;
+        userPausedMusic = true;
+        if (media) media.pause();
         updateMusicUI();
-        if (usingPianoFallback) stopWarmPianoFallback();
-        else if (media) fadeMediaVolume(media, media.volume, 0, 350, () => media.pause());
       }
 
       document.addEventListener("DOMContentLoaded", () => {
+        const media = $("bgMusicMedia");
+        if (media) {
+          media.addEventListener("play", updateMusicUI);
+          media.addEventListener("pause", updateMusicUI);
+          media.addEventListener("ended", updateMusicUI);
+        }
+        updateMusicUI();
+
         const params = new URLSearchParams(window.location.search);
         const famParam = (params.get("family") || params.get("guest") || "").trim();
         if (famParam) {
@@ -1431,7 +1356,7 @@
           isDragging = false;
           if (dragBar) dragBar.style.width = "100%";
 
-          startMusic();
+          playMusicNow();
 
           if (loopL) loopL.style.transform = "";
           if (loopR) loopR.style.transform = "";
@@ -1487,6 +1412,10 @@
             if (dragProgress >= 1) startUntieSequence(false);
           });
           bowHandle.addEventListener("pointerup", (e) => {
+            // Ensure iOS Safari starts audio inside the trusted pointerup gesture
+            if (isUntying && !userPausedMusic && media && media.paused) {
+              playMusicNow();
+            }
             if (!isDragging || isUntying || isOpened) return;
             isDragging = false;
             const dy = Math.abs(e.clientY - dragStartY);
@@ -1502,8 +1431,8 @@
 
         if ($("music-toggle-btn")) {
           $("music-toggle-btn").addEventListener("click", () => {
-            if (isMusicPlaying) stopMusic();
-            else startMusic();
+            if (media && !media.paused && !media.ended) pauseMusicNow();
+            else playMusicNow();
           });
         }
 
@@ -1526,7 +1455,7 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // CALENDAR, WHATSAPP & E-CARD
+        // CALENDAR & E-CARD
         if ($("venue-ics-btn")) {
           $("venue-ics-btn").addEventListener("click", () => {
             const ics = [
@@ -1554,13 +1483,6 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             showToast(DICT[currentLang].toast_ics);
-          });
-        }
-
-        if ($("share-wa-btn")) {
-          $("share-wa-btn").addEventListener("click", () => {
-            const msg = `${DICT[currentLang].wa_share}\n\n${window.location.href}`;
-            window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
           });
         }
 
