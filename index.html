@@ -16,9 +16,6 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
-  <!-- Preload cover image for instant first paint -->
-  <link rel="preload" as="image" href="/og-invitation.jpeg" />
-
   <!-- Editorial & Bilingual Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -99,7 +96,7 @@
     }
 
     /* =========================================================================
-       PHOTOREALISTIC 3D IMAGE-SPLIT VELVET GATEFOLD (USES /og-invitation.jpeg)
+       ULTRA-REALISTIC 3D QUILTED VELVET GATEFOLD
        ========================================================================= */
     #gatefold {
       position: fixed;
@@ -119,102 +116,104 @@
       transition: opacity 0.45s ease;
     }
 
+    /* Subtle dark door seam with warm golden glow behind the knot */
     #seam-glow {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 50%;
-      width: 4px;
+      width: 2px;
       transform: translateX(-50%);
-      background: linear-gradient(180deg, transparent 5%, rgba(226, 194, 125, 0.9) 45%, rgba(255, 244, 210, 1) 50%, rgba(226, 194, 125, 0.9) 55%, transparent 95%);
-      box-shadow: 0 0 32px 8px rgba(226, 194, 125, 0.55);
-      opacity: 0;
+      background: linear-gradient(180deg, rgba(10,1,4,0.85) 0%, rgba(255, 224, 156, 0.85) 47%, rgba(255, 240, 200, 1) 50%, rgba(255, 224, 156, 0.85) 53%, rgba(10,1,4,0.85) 100%);
+      box-shadow: 0 0 24px 4px rgba(242, 198, 118, 0.38);
+      opacity: 0.65;
       pointer-events: none;
-      z-index: 25;
+      z-index: 22;
       transition: opacity 0.25s ease;
     }
+
+    #bow-backlight {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(140px, 22vw, 240px);
+      height: clamp(140px, 22vw, 240px);
+      transform: translate(-50%, -50%) scale(1);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 222, 152, 0.62) 0%, rgba(224, 170, 88, 0.26) 38%, rgba(112, 22, 46, 0) 72%);
+      pointer-events: none;
+      z-index: 26;
+      opacity: 0.85;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #gatefold.phase-untie #bow-backlight {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.4);
+    }
+    #gatefold.phase-doors #bow-backlight { opacity: 0; }
 
     .door-left,
     .door-right {
       position: absolute;
       top: 0;
-      width: 50.15vw;
-      height: 100dvh;
+      width: 50.25%;
+      height: 100%;
       z-index: 10;
-      background-color: #26050F;
-      overflow: hidden;
+      background-color: #360814;
       will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transition: transform 1.2s cubic-bezier(0.24, 0.04, 0.14, 1);
+      overflow: hidden;
     }
 
     .door-left {
       left: 0;
       transform-origin: left center;
-      box-shadow: inset -10px 0 24px rgba(8, 1, 3, 0.55);
+      border-right: 1px solid rgba(18, 2, 6, 0.9);
+      box-shadow: inset -14px 0 28px rgba(8, 1, 3, 0.72);
     }
 
     .door-right {
       right: 0;
       transform-origin: right center;
-      box-shadow: inset 10px 0 24px rgba(8, 1, 3, 0.55);
+      border-left: 1px solid rgba(18, 2, 6, 0.9);
+      box-shadow: inset 14px 0 28px rgba(8, 1, 3, 0.72);
     }
 
-    /* Full-viewport photorealistic cover seamlessly split across both doors */
-    .door-cover-img {
-      position: absolute;
-      top: 0;
-      width: 100vw;
-      max-width: none;
-      height: 100dvh;
-      object-fit: cover;
-      object-position: center center;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-    .door-left .door-cover-img { left: 0; }
-    .door-right .door-cover-img { right: 0; }
-
-    #gatefold.phase-doors .door-left { transform: rotateY(108deg) !important; }
-    #gatefold.phase-doors .door-right { transform: rotateY(-108deg) !important; }
-    #gatefold.phase-doors #seam-glow { opacity: 0 !important; }
-
-    /* Invisible interactive drag/tap hitbox directly over the photorealistic bow */
-    #bow-handle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -48%);
-      width: clamp(240px, 42vw, 440px);
-      height: clamp(200px, 38vh, 340px);
-      z-index: 35;
-      cursor: grab;
-      touch-action: none;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(255, 228, 165, 0.14) 0%, rgba(255, 228, 165, 0) 68%);
-      animation: bowPulse 3s ease-in-out infinite;
-    }
-    #bow-handle:active { cursor: grabbing; }
-    #gatefold.phase-untie #bow-handle {
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    @keyframes bowPulse {
-      0%, 100% { transform: translate(-50%, -48%) scale(0.96); opacity: 0.45; }
-      50% { transform: translate(-50%, -48%) scale(1.06); opacity: 0.95; }
-    }
-
-    #gatefold-ui {
+    /* High-res procedural quilted velvet tile */
+    .velvet-surface {
       position: absolute;
       inset: 0;
-      z-index: 40;
+      background-color: #360814;
+      background-repeat: repeat;
+      background-size: 68px 68px;
       pointer-events: none;
-      transition: opacity 0.3s ease;
     }
-    #gatefold.phase-untie #gatefold-ui { opacity: 0; }
+
+    /* Natural studio spotlight falloff matching the reference photo */
+    .door-left .velvet-lighting {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 95% 48%, rgba(145, 34, 60, 0.36) 0%, rgba(78, 14, 30, 0.14) 48%, rgba(16, 2, 6, 0.68) 100%),
+        linear-gradient(180deg, rgba(16, 2, 6, 0.42) 0%, rgba(255, 224, 185, 0.03) 45%, rgba(14, 2, 6, 0.52) 100%);
+    }
+
+    .door-right .velvet-lighting {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 5% 48%, rgba(145, 34, 60, 0.36) 0%, rgba(78, 14, 30, 0.14) 48%, rgba(16, 2, 6, 0.68) 100%),
+        linear-gradient(180deg, rgba(16, 2, 6, 0.42) 0%, rgba(255, 224, 185, 0.03) 45%, rgba(14, 2, 6, 0.52) 100%);
+    }
+
+    #gatefold.phase-doors .door-left { transform: rotateY(108deg); }
+    #gatefold.phase-doors .door-right { transform: rotateY(-108deg); }
+    #gatefold.phase-doors #seam-glow { opacity: 0; }
 
     #daylight-veil {
       position: fixed;
@@ -226,6 +225,150 @@
       transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #daylight-veil.is-parted { opacity: 0; }
+
+    /* =========================================================================
+       WOVEN CHAMPAGNE SILK RIBBON & PHOTOREALISTIC 4-LOOP BOW
+       ========================================================================= */
+    #ribbon-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    /* Matte-satin woven silk ribbon (no harsh metallic stripe) */
+    .ribbon-band-left,
+    .ribbon-band-right {
+      position: absolute;
+      top: 50%;
+      width: 50%;
+      height: clamp(44px, 6.2vh, 58px);
+      transform: translate3d(0, -50%, 0);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 250, 240, 0.05) 0px,
+          rgba(255, 250, 240, 0.05) 1px,
+          rgba(82, 60, 34, 0.05) 1px,
+          rgba(82, 60, 34, 0.05) 2px
+        ),
+        linear-gradient(
+          180deg,
+          #967B58 0%,
+          #C8B18E 10%,
+          #E3D2B6 28%,
+          #EEDFC6 46%,
+          #DFCCA9 68%,
+          #BDA37D 88%,
+          #856A48 97%,
+          #5E462B 100%
+        );
+      border-top: 1px solid rgba(255, 246, 228, 0.36);
+      border-bottom: 1px solid rgba(62, 42, 20, 0.62);
+      box-shadow:
+        0 18px 28px rgba(8, 1, 3, 0.72),
+        0 6px 12px rgba(8, 1, 3, 0.48),
+        0 -3px 10px rgba(8, 1, 3, 0.32),
+        inset 0 2px 4px rgba(255, 250, 238, 0.25),
+        inset 0 -3px 6px rgba(78, 56, 30, 0.28);
+      will-change: transform, opacity;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.46s ease;
+    }
+    .ribbon-band-left {
+      left: 0;
+      background-image:
+        linear-gradient(90deg, rgba(16, 2, 6, 0.28) 0%, rgba(16, 2, 6, 0) 22%, rgba(255, 245, 225, 0.06) 72%, rgba(30, 12, 6, 0.22) 100%),
+        repeating-linear-gradient(90deg, rgba(255, 250, 240, 0.05) 0px, rgba(255, 250, 240, 0.05) 1px, rgba(82, 60, 34, 0.05) 1px, rgba(82, 60, 34, 0.05) 2px),
+        linear-gradient(180deg, #967B58 0%, #C8B18E 10%, #E3D2B6 28%, #EEDFC6 46%, #DFCCA9 68%, #BDA37D 88%, #856A48 97%, #5E462B 100%);
+    }
+    .ribbon-band-right {
+      right: 0;
+      background-image:
+        linear-gradient(270deg, rgba(16, 2, 6, 0.28) 0%, rgba(16, 2, 6, 0) 22%, rgba(255, 245, 225, 0.06) 72%, rgba(30, 12, 6, 0.22) 100%),
+        repeating-linear-gradient(90deg, rgba(255, 250, 240, 0.05) 0px, rgba(255, 250, 240, 0.05) 1px, rgba(82, 60, 34, 0.05) 1px, rgba(82, 60, 34, 0.05) 2px),
+        linear-gradient(180deg, #967B58 0%, #C8B18E 10%, #E3D2B6 28%, #EEDFC6 46%, #DFCCA9 68%, #BDA37D 88%, #856A48 97%, #5E462B 100%);
+    }
+
+    #gatefold.phase-untie .ribbon-band-left { transform: translate3d(-105%, -50%, 0); opacity: 0; }
+    #gatefold.phase-untie .ribbon-band-right { transform: translate3d(105%, -50%, 0); opacity: 0; }
+
+    #bow-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate3d(-50%, -44%, 0);
+      width: clamp(280px, 44vw, 440px);
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+      z-index: 35;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      filter: drop-shadow(0 26px 26px rgba(8, 1, 3, 0.85)) drop-shadow(0 8px 10px rgba(8, 1, 3, 0.55));
+      transition: opacity 0.44s ease 0.22s;
+    }
+    @media (max-width: 639px) {
+      #bow-handle {
+        width: clamp(265px, 82vw, 355px);
+        filter: drop-shadow(0 18px 20px rgba(8, 1, 3, 0.78));
+      }
+    }
+    #bow-handle:active { cursor: grabbing; }
+
+    @keyframes bowBreathe {
+      0%, 100% { transform: translate3d(-50%, -44%, 0) scale(1); }
+      50% { transform: translate3d(-50%, -44%, 0) scale(1.012); }
+    }
+    #bow-handle.is-idle { animation: bowBreathe 3.8s ease-in-out infinite; }
+
+    #satin-bow-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .bow-part {
+      transform-box: fill-box;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    #bow-loop-left { transform-origin: right center; }
+    #bow-loop-right { transform-origin: left center; }
+    #bow-tail-left { transform-origin: top right; }
+    #bow-tail-right { transform-origin: top left; }
+    #bow-knot { transform-origin: center center; }
+
+    #gatefold.phase-untie #bow-handle { animation: none; opacity: 0; pointer-events: none; }
+    #gatefold.phase-untie #bow-loop-left { transform: scaleX(0.08) scaleY(0.55) translateX(24px); opacity: 0; }
+    #gatefold.phase-untie #bow-loop-right { transform: scaleX(0.08) scaleY(0.55) translateX(-24px); opacity: 0; }
+    #gatefold.phase-untie #bow-tail-left { transform: translate(-28px, 64px) rotate(-14deg) scaleY(1.1); opacity: 0; }
+    #gatefold.phase-untie #bow-tail-right { transform: translate(28px, 64px) rotate(14deg) scaleY(1.1); opacity: 0; }
+    #gatefold.phase-untie #bow-knot { transform: scale(0.45) translateY(14px); opacity: 0; }
+
+    #gatefold-ui {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #gatefold.phase-untie #gatefold-ui { opacity: 0; transform: translateY(6px); }
+
+    .gold-foil-text {
+      background: linear-gradient(135deg, #CFA65B 0%, #FFF7E0 36%, #D7B166 56%, #F7E5BC 78%, #A87E36 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(10, 1, 3, 0.82)) drop-shadow(0 0 12px rgba(226, 194, 125, 0.16));
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.75; }
+      50% { transform: translate3d(0, 4px, 0); opacity: 1; }
+    }
+    .chevron-bounce { animation: gentleBounce 2.2s ease-in-out infinite; }
 
     #burst-canvas {
       position: fixed;
@@ -357,47 +500,254 @@
   <div id="daylight-veil" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       1. PHOTOREALISTIC 3D VELVET GATEFOLD (ACTUAL IMAGE SPLIT INTO 2 DOORS)
+       1. ULTRA-REALISTIC 3D QUILTED VELVET GATEFOLD & 4-LOOP SATIN BOW
        ========================================================================= -->
   <div id="gatefold" role="dialog" aria-modal="true" aria-label="Roohi Weds Saad Baraat Invitation Cover">
     <div id="seam-glow" aria-hidden="true"></div>
+    <div id="bow-backlight" aria-hidden="true"></div>
 
-    <!-- LEFT PHOTOREALISTIC DOOR -->
-    <div id="door-left" class="door-left" aria-hidden="true">
-      <img src="/og-invitation.jpeg" alt="" class="door-cover-img" />
+    <!-- LEFT VELVET DOOR -->
+    <div class="door-left" aria-hidden="true">
+      <div class="velvet-surface"></div>
+      <div class="velvet-lighting"></div>
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 1000" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="doorGoldL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F2D79B" stop-opacity="0.72" />
+            <stop offset="50%" stop-color="#C59B4E" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#F2D79B" stop-opacity="0.72" />
+          </linearGradient>
+        </defs>
+        <path d="M22 22 H486 V978 H22 Z" stroke="url(#doorGoldL)" stroke-width="1.4" />
+        <path d="M35 35 H476 V965 H35 Z" stroke="url(#doorGoldL)" stroke-width="0.8" />
+        <path d="M35 154 C140 154, 275 122, 476 44" stroke="url(#doorGoldL)" stroke-width="1.05" />
+        <path d="M35 846 C140 846, 275 878, 476 956" stroke="url(#doorGoldL)" stroke-width="1.05" />
+        <circle cx="56" cy="944" r="3" fill="#E2C27D" fill-opacity="0.55" />
+      </svg>
     </div>
 
-    <!-- RIGHT PHOTOREALISTIC DOOR -->
-    <div id="door-right" class="door-right" aria-hidden="true">
-      <img src="/og-invitation.jpeg" alt="" class="door-cover-img" />
+    <!-- RIGHT VELVET DOOR -->
+    <div class="door-right" aria-hidden="true">
+      <div class="velvet-surface"></div>
+      <div class="velvet-lighting"></div>
+      <svg class="absolute inset-0 w-full h-full pointer-events-none -scale-x-100" viewBox="0 0 500 1000" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="doorGoldR" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F2D79B" stop-opacity="0.72" />
+            <stop offset="50%" stop-color="#C59B4E" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#F2D79B" stop-opacity="0.72" />
+          </linearGradient>
+        </defs>
+        <path d="M22 22 H486 V978 H22 Z" stroke="url(#doorGoldR)" stroke-width="1.4" />
+        <path d="M35 35 H476 V965 H35 Z" stroke="url(#doorGoldR)" stroke-width="0.8" />
+        <path d="M35 154 C140 154, 275 122, 476 44" stroke="url(#doorGoldR)" stroke-width="1.05" />
+        <path d="M35 846 C140 846, 275 878, 476 956" stroke="url(#doorGoldR)" stroke-width="1.05" />
+        <circle cx="56" cy="944" r="3" fill="#E2C27D" fill-opacity="0.55" />
+      </svg>
     </div>
 
-    <!-- INTERACTIVE HITBOX OVER THE REALISTIC BOW -->
-    <div id="bow-handle" role="button" tabindex="0" aria-label="Pull down or tap ribbon to untie and open the invitation"></div>
+    <!-- WOVEN CHAMPAGNE SILK RIBBON & SCULPTED 4-LOOP SATIN BOW -->
+    <div id="ribbon-layer">
+      <div class="ribbon-band-left" aria-hidden="true"></div>
+      <div class="ribbon-band-right" aria-hidden="true"></div>
 
-    <!-- MINIMAL OVERLAY CONTROLS (TOP BAR + DRAG PROGRESS) -->
+      <div id="bow-handle" class="is-idle" role="button" tabindex="0" aria-label="Pull down or tap ribbon to untie and open the invitation">
+        <svg id="satin-bow-svg" viewBox="0 0 460 350" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <!-- Soft Gaussian blur for photorealistic silk highlights & shadows -->
+            <filter id="softSheen" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="5.5" />
+            </filter>
+            <filter id="softCrease" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.6" />
+            </filter>
+            <filter id="knotCast" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="7" />
+            </filter>
+
+            <!-- Subtle organic silk weave pattern -->
+            <pattern id="fineSilkWeave" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+              <line x1="0" y1="0" x2="0" y2="3" stroke="rgba(255,250,240,0.09)" stroke-width="0.7" />
+              <line x1="1.5" y1="0" x2="1.5" y2="3" stroke="rgba(70,48,24,0.06)" stroke-width="0.7" />
+            </pattern>
+
+            <!-- Deep inner cavity gradients -->
+            <linearGradient id="cavL" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#352210" />
+              <stop offset="50%" stop-color="#614628" />
+              <stop offset="100%" stop-color="#8C6E48" />
+            </linearGradient>
+            <linearGradient id="cavR" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#352210" />
+              <stop offset="50%" stop-color="#614628" />
+              <stop offset="100%" stop-color="#8C6E48" />
+            </linearGradient>
+
+            <!-- Upper satin loops (rich champagne silk shading) -->
+            <linearGradient id="upLoopL" x1="8%" y1="12%" x2="94%" y2="86%">
+              <stop offset="0%" stop-color="#B99C74" />
+              <stop offset="22%" stop-color="#E7D7BC" />
+              <stop offset="44%" stop-color="#FBF4E7" />
+              <stop offset="68%" stop-color="#D4BC96" />
+              <stop offset="88%" stop-color="#9A7B52" />
+              <stop offset="100%" stop-color="#5A4022" />
+            </linearGradient>
+            <linearGradient id="upLoopR" x1="92%" y1="12%" x2="6%" y2="86%">
+              <stop offset="0%" stop-color="#B99C74" />
+              <stop offset="22%" stop-color="#E7D7BC" />
+              <stop offset="44%" stop-color="#FBF4E7" />
+              <stop offset="68%" stop-color="#D4BC96" />
+              <stop offset="88%" stop-color="#9A7B52" />
+              <stop offset="100%" stop-color="#5A4022" />
+            </linearGradient>
+
+            <!-- Lower satin loops (warmer, deeper fold) -->
+            <linearGradient id="lowLoopL" x1="10%" y1="15%" x2="92%" y2="85%">
+              <stop offset="0%" stop-color="#8E704A" />
+              <stop offset="28%" stop-color="#D9C39F" />
+              <stop offset="54%" stop-color="#F3E6D1" />
+              <stop offset="78%" stop-color="#B89A70" />
+              <stop offset="100%" stop-color="#4D351B" />
+            </linearGradient>
+            <linearGradient id="lowLoopR" x1="90%" y1="15%" x2="8%" y2="85%">
+              <stop offset="0%" stop-color="#8E704A" />
+              <stop offset="28%" stop-color="#D9C39F" />
+              <stop offset="54%" stop-color="#F3E6D1" />
+              <stop offset="78%" stop-color="#B89A70" />
+              <stop offset="100%" stop-color="#4D351B" />
+            </linearGradient>
+
+            <!-- Flowing dovetail tails -->
+            <linearGradient id="tailL" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="#4E361C" />
+              <stop offset="16%" stop-color="#B79A72" />
+              <stop offset="46%" stop-color="#EFE1C8" />
+              <stop offset="74%" stop-color="#CEB48E" />
+              <stop offset="100%" stop-color="#8C6D46" />
+            </linearGradient>
+            <linearGradient id="tailR" x1="80%" y1="0%" x2="20%" y2="100%">
+              <stop offset="0%" stop-color="#4E361C" />
+              <stop offset="16%" stop-color="#B79A72" />
+              <stop offset="46%" stop-color="#EFE1C8" />
+              <stop offset="74%" stop-color="#CEB48E" />
+              <stop offset="100%" stop-color="#8C6D46" />
+            </linearGradient>
+
+            <!-- Center knot -->
+            <linearGradient id="knotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6B4F2E" />
+              <stop offset="24%" stop-color="#DEC8A5" />
+              <stop offset="48%" stop-color="#FAF2E4" />
+              <stop offset="76%" stop-color="#C0A37A" />
+              <stop offset="100%" stop-color="#533B1E" />
+            </linearGradient>
+          </defs>
+
+          <!-- LEFT FLOWING DOVETAIL TAIL -->
+          <g id="bow-tail-left" class="bow-part">
+            <path d="M214 150 C192 200, 166 258, 134 322 L172 298 L194 330 C212 268, 224 208, 229 154 Z" fill="url(#tailL)" />
+            <path d="M214 150 C192 200, 166 258, 134 322 L172 298 L194 330 C212 268, 224 208, 229 154 Z" fill="url(#fineSilkWeave)" />
+            <path d="M212 164 C194 212, 174 260, 154 300" stroke="#FFFBF2" stroke-opacity="0.48" stroke-width="7" stroke-linecap="round" filter="url(#softSheen)" />
+            <path d="M222 164 C210 212, 198 262, 186 308" stroke="#3D2712" stroke-opacity="0.32" stroke-width="3.5" stroke-linecap="round" filter="url(#softCrease)" />
+          </g>
+
+          <!-- RIGHT FLOWING DOVETAIL TAIL -->
+          <g id="bow-tail-right" class="bow-part">
+            <path d="M246 150 C268 200, 294 258, 326 322 L288 298 L266 330 C248 268, 236 208, 231 154 Z" fill="url(#tailR)" />
+            <path d="M246 150 C268 200, 294 258, 326 322 L288 298 L266 330 C248 268, 236 208, 231 154 Z" fill="url(#fineSilkWeave)" />
+            <path d="M248 164 C266 212, 286 260, 306 300" stroke="#FFFBF2" stroke-opacity="0.48" stroke-width="7" stroke-linecap="round" filter="url(#softSheen)" />
+            <path d="M238 164 C250 212, 262 262, 274 308" stroke="#3D2712" stroke-opacity="0.32" stroke-width="3.5" stroke-linecap="round" filter="url(#softCrease)" />
+          </g>
+
+          <!-- LEFT 2-LAYERED SCULPTED SILK LOOPS -->
+          <g id="bow-loop-left" class="bow-part">
+            <!-- Lower-left loop -->
+            <path d="M222 138 C164 134, 72 150, 68 202 C65 248, 152 238, 222 160 Z" fill="url(#cavL)" />
+            <path d="M222 142 C164 142, 76 160, 78 206 C80 242, 158 228, 222 158 Z" fill="url(#lowLoopL)" />
+            <path d="M222 142 C164 142, 76 160, 78 206 C80 242, 158 228, 222 158 Z" fill="url(#fineSilkWeave)" />
+            <path d="M202 156 C158 168, 114 184, 92 200" stroke="#FFFBF2" stroke-opacity="0.52" stroke-width="9" stroke-linecap="round" filter="url(#softSheen)" />
+            <path d="M208 160 C168 184, 128 208, 102 218" stroke="#3B2410" stroke-opacity="0.36" stroke-width="4" stroke-linecap="round" filter="url(#softCrease)" />
+
+            <!-- Upper-left loop (angled upward like reference photo) -->
+            <path d="M222 128 C166 56, 62 22, 46 84 C34 132, 128 158, 222 140 Z" fill="url(#cavL)" />
+            <path d="M222 122 C162 42, 56 20, 50 82 C46 128, 134 146, 222 134 Z" fill="url(#upLoopL)" />
+            <path d="M222 122 C162 42, 56 20, 50 82 C46 128, 134 146, 222 134 Z" fill="url(#fineSilkWeave)" />
+            <path d="M204 114 C156 68, 102 48, 68 68" stroke="#FFFBF2" stroke-opacity="0.58" stroke-width="11" stroke-linecap="round" filter="url(#softSheen)" />
+            <path d="M206 128 C156 108, 104 102, 70 112" stroke="#422A12" stroke-opacity="0.34" stroke-width="4.5" stroke-linecap="round" filter="url(#softCrease)" />
+          </g>
+
+          <!-- RIGHT 2-LAYERED SCULPTED SILK LOOPS -->
+          <g id="bow-loop-right" class="bow-part">
+            <!-- Lower-right loop -->
+            <path d="M238 138 C296 134, 388 150, 392 202 C395 248, 308 238, 238 160 Z" fill="url(#cavR)" />
+            <path d="M238 142 C296 142, 384 160, 382 206 C380 242, 302 228, 238 158 Z" fill="url(#lowLoopR)" />
+            <path d="M238 142 C296 142, 384 160, 382 206 C380 242, 302 228, 238 158 Z" fill="url(#fineSilkWeave)" />
+            <path d="M258 156 C302 168, 346 184, 368 200" stroke="#FFFBF2" stroke-opacity="0.52" stroke-width="9" stroke-linecap="round" filter="url(#softSheen)" />
+            <path d="M252 160 C292 184, 332 208, 358 218" stroke="#3B2410" stroke-opacity="0.36" stroke-width="4" stroke-linecap="round" filter="url(#softCrease)" />
+
+            <!-- Upper-right loop (angled upward like reference photo) -->
+            <path d="M238 128 C294 56, 398 22, 414 84 C426 132, 332 158, 238 140 Z" fill="url(#cavR)" />
+            <path d="M238 122 C298 42, 404 20, 410 82 C414 128, 326 146, 238 134 Z" fill="url(#upLoopR)" />
+            <path d="M238 122 C298 42, 404 20, 410 82 C414 128, 326 146, 238 134 Z" fill="url(#fineSilkWeave)" />
+            <path d="M256 114 C304 68, 358 48, 392 68" stroke="#FFFBF2" stroke-opacity="0.58" stroke-width="11" stroke-linecap="round" filter="url(#softSheen)" />
+            <path d="M254 128 C304 108, 356 102, 390 112" stroke="#422A12" stroke-opacity="0.34" stroke-width="4.5" stroke-linecap="round" filter="url(#softCrease)" />
+          </g>
+
+          <!-- Deep soft shadow under center knot -->
+          <ellipse cx="230" cy="144" rx="38" ry="38" fill="#1E0E04" fill-opacity="0.62" filter="url(#knotCast)" />
+
+          <!-- PLUSH PLEATED CENTER KNOT -->
+          <g id="bow-knot" class="bow-part">
+            <path d="M209 112 C219 106, 241 106, 251 112 C256 126, 256 152, 251 166 C241 172, 219 172, 209 166 C204 152, 204 126, 209 112 Z" fill="url(#knotGrad)" />
+            <path d="M209 112 C219 106, 241 106, 251 112 C256 126, 256 152, 251 166 C241 172, 219 172, 209 166 C204 152, 204 126, 209 112 Z" fill="url(#fineSilkWeave)" />
+            <path d="M214 120 Q230 126 246 120" stroke="#FFFBF2" stroke-opacity="0.65" stroke-width="3.5" stroke-linecap="round" filter="url(#softCrease)" />
+            <path d="M213 142 Q230 147 247 142" stroke="#4A3218" stroke-opacity="0.32" stroke-width="2.5" stroke-linecap="round" filter="url(#softCrease)" />
+            <path d="M214 159 Q230 154 246 159" stroke="#3D2610" stroke-opacity="0.45" stroke-width="2.8" stroke-linecap="round" filter="url(#softCrease)" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
     <div id="gatefold-ui">
       <div class="absolute top-0 left-0 right-0 px-5 sm:px-7 py-5 flex items-center justify-between pointer-events-auto">
-        <button id="gate-lang-btn" type="button" class="px-4 py-1.5 rounded-full border border-gold-light/45 bg-velvet-deep/75 backdrop-blur-sm text-champagne font-sans text-[11px] font-medium tracking-[0.14em] hover:border-gold-light transition-colors">
+        <button id="gate-lang-btn" type="button" class="px-4 py-1.5 rounded-full border border-gold-light/45 bg-velvet-deep/80 text-champagne font-sans text-[11px] font-medium tracking-[0.14em] hover:border-gold-light transition-colors">
           اردو
         </button>
-        <button id="skip-intro-btn" type="button" class="i18n-text px-4 py-1.5 rounded-full border border-gold-light/45 bg-velvet-deep/75 backdrop-blur-sm text-champagne font-sans text-[10px] font-medium tracking-[0.2em] uppercase hover:border-gold-light transition-colors" data-i18n="skip_intro">
+        <button id="skip-intro-btn" type="button" class="i18n-text px-4 py-1.5 rounded-full border border-gold-light/45 bg-velvet-deep/80 text-champagne font-sans text-[10px] font-medium tracking-[0.2em] uppercase hover:border-gold-light transition-colors" data-i18n="skip_intro">
           Skip Intro →
         </button>
       </div>
 
-      <!-- Optional personalized ?family= pill -->
-      <div class="absolute top-[25%] left-1/2 -translate-x-1/2 text-center w-[min(90vw,560px)]">
-        <div id="gate-guest-pill" class="hidden inline-block px-5 py-1 rounded-full border border-gold-light/50 bg-velvet-deep/80 backdrop-blur-sm">
+      <div class="absolute top-[13%] sm:top-[15%] left-1/2 -translate-x-1/2 text-center w-[min(90vw,560px)]">
+        <p class="font-arabic gold-foil-text text-2xl sm:text-3xl leading-relaxed" dir="rtl">
+          بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+        </p>
+        <p class="i18n-text font-sans text-[10px] sm:text-[11px] font-medium tracking-[0.34em] uppercase text-champagne/90 mt-2" data-i18n="gate_eyebrow">
+          THE BARAAT INVITATION
+        </p>
+        <div id="gate-guest-pill" class="hidden mt-3 inline-block px-5 py-1 rounded-full border border-gold-light/45 bg-velvet-deep/70">
           <p id="gate-guest-line" class="font-serif italic text-gold-light text-base sm:text-lg"></p>
         </div>
       </div>
 
-      <!-- Subtle Drag Progress Indicator -->
-      <div class="absolute bottom-[5%] left-1/2 -translate-x-1/2 text-center w-[min(90vw,320px)]">
-        <div class="w-32 h-[2px] mx-auto bg-gold-light/20 rounded-full overflow-hidden">
+      <div class="absolute bottom-[9%] sm:bottom-[11%] left-1/2 -translate-x-1/2 text-center w-[min(90vw,560px)]">
+        <h2 class="gold-foil-text font-cinzel text-2xl sm:text-4xl tracking-[0.26em] uppercase font-medium">
+          ROOHI &amp; SAAD
+        </h2>
+        <p class="font-sans text-[10px] sm:text-[11px] tracking-[0.34em] text-gold-light/85 mt-1.5">
+          30 &middot; XII &middot; 2026
+        </p>
+        <div class="w-32 h-[2px] mx-auto mt-3.5 bg-gold-light/20 rounded-full overflow-hidden">
           <div id="drag-progress-bar" class="h-full w-0 bg-gradient-to-r from-gold via-gold-light to-ivory transition-[width] duration-75"></div>
         </div>
+        <div class="chevron-bounce inline-flex items-center justify-center w-6 h-6 mt-2.5 text-gold-light">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+        </div>
+        <p class="i18n-text font-sans text-[10px] font-medium tracking-[0.26em] uppercase text-champagne/85 mt-1" data-i18n="gate_prompt">
+          PULL DOWN OR TAP RIBBON TO UNTIE
+        </p>
       </div>
     </div>
   </div>
@@ -766,6 +1116,71 @@
       const isMobile = window.innerWidth < 768;
       let toastTimer = null;
 
+      /* =========================================================================
+         PLUSH QUILTED BURGUNDY VELVET TILE (MATCHING REFERENCE PHOTO)
+         ========================================================================= */
+      function buildVelvetTile() {
+        try {
+          const size = 68;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          // Deep warm burgundy velvet base
+          ctx.fillStyle = "#3E0A17";
+          ctx.fillRect(0, 0, size, size);
+
+          // Soft plush diamond pillow shading (no harsh center dots)
+          const centers = [[size / 2, size / 2], [0, 0], [size, 0], [0, size], [size, size]];
+          for (const [cx, cy] of centers) {
+            const g = ctx.createRadialGradient(cx - 4, cy - 5, 1, cx, cy, size * 0.42);
+            g.addColorStop(0, "rgba(118, 28, 48, 0.34)");
+            g.addColorStop(0.55, "rgba(68, 12, 26, 0.08)");
+            g.addColorStop(1, "rgba(18, 2, 7, 0.38)");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, size, size);
+          }
+
+          // Fine organic velvet microfiber pile grain
+          const imgData = ctx.getImageData(0, 0, size, size);
+          const data = imgData.data;
+          let seed = 4242;
+          const rand = () => {
+            seed = (seed * 16807) % 2147483647;
+            return (seed - 1) / 2147483646;
+          };
+          for (let i = 0; i < data.length; i += 4) {
+            const n = (rand() - 0.5) * 18;
+            data[i] = Math.max(14, Math.min(115, data[i] + n * 1.1));
+            data[i + 1] = Math.max(2, Math.min(34, data[i + 1] + n * 0.32));
+            data[i + 2] = Math.max(6, Math.min(48, data[i + 2] + n * 0.48));
+          }
+          ctx.putImageData(imgData, 0, 0);
+
+          // Pressed diamond quilt seams (soft shadow + subtle warm gold-rose sheen)
+          const drawGrid = (ox, oy, color, width) => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.beginPath();
+            ctx.moveTo(0 + ox, size / 2 + oy);
+            ctx.lineTo(size / 2 + ox, 0 + oy);
+            ctx.lineTo(size + ox, size / 2 + oy);
+            ctx.lineTo(size / 2 + ox, size + oy);
+            ctx.closePath();
+            ctx.stroke();
+          };
+          drawGrid(0, 0, "rgba(14, 1, 5, 0.65)", 1.9);
+          drawGrid(0.9, 0.9, "rgba(218, 168, 108, 0.16)", 0.75);
+
+          const tileUrl = canvas.toDataURL("image/jpeg", 0.9);
+          document.querySelectorAll(".velvet-surface").forEach((el) => {
+            el.style.backgroundImage = `url(${tileUrl})`;
+          });
+        } catch {}
+      }
+
       function showToast(msg) {
         const t = $("toast");
         if (!t) return;
@@ -784,6 +1199,8 @@
       const DICT = {
         en: {
           skip_intro: "Skip Intro →",
+          gate_eyebrow: "THE BARAAT INVITATION",
+          gate_prompt: "PULL DOWN OR TAP RIBBON TO UNTIE",
           music_label: "Wedding Piano",
           hero_for: "Honoured Guests",
           intro_1: "IN THIS WORLD AND THE NEXT",
@@ -832,6 +1249,8 @@
         },
         ur: {
           skip_intro: "← تعارف چھوڑیں",
+          gate_eyebrow: "دعوتِ بارات",
+          gate_prompt: "کھولنے کے لیے ربن نیچے کھینچیں یا کلک کریں",
           music_label: "پیانو",
           hero_for: "معزز مہمانانِ گرامی",
           intro_1: "اس دنیا اور آخرت میں",
@@ -920,6 +1339,8 @@
       }
 
       document.addEventListener("DOMContentLoaded", () => {
+        buildVelvetTile();
+
         const media = $("bgMusicMedia");
         if (media) {
           media.addEventListener("play", updateMusicUI);
@@ -1026,10 +1447,14 @@
         renderProgramme();
 
         const gatefold = $("gatefold");
-        const doorLeft = $("door-left");
-        const doorRight = $("door-right");
         const seamGlow = $("seam-glow");
+        const bowBacklight = $("bow-backlight");
         const bowHandle = $("bow-handle");
+        const loopL = $("bow-loop-left");
+        const loopR = $("bow-loop-right");
+        const tailL = $("bow-tail-left");
+        const tailR = $("bow-tail-right");
+        const knot = $("bow-knot");
         const dragBar = $("drag-progress-bar");
         const skipIntroBtn = $("skip-intro-btn");
         const daylightVeil = $("daylight-veil");
@@ -1043,20 +1468,25 @@
 
         function applyDragTension(p) {
           if (dragBar) dragBar.style.width = `${Math.round(p * 100)}%`;
-          if (seamGlow) seamGlow.style.opacity = String(p > 0 ? 0.25 + p * 0.75 : 0);
-          if (doorLeft && doorRight) {
-            if (p > 0) {
-              const deg = (p * 12).toFixed(2);
-              doorLeft.style.transition = "none";
-              doorRight.style.transition = "none";
-              doorLeft.style.transform = `rotateY(${deg}deg)`;
-              doorRight.style.transform = `rotateY(-${deg}deg)`;
-            } else {
-              doorLeft.style.transition = "";
-              doorRight.style.transition = "";
-              doorLeft.style.transform = "";
-              doorRight.style.transform = "";
-            }
+          if (seamGlow) seamGlow.style.opacity = String(0.65 + p * 0.35);
+          if (bowBacklight) {
+            bowBacklight.style.opacity = String(0.85 + p * 0.15);
+            bowBacklight.style.transform = `translate(-50%, -50%) scale(${(1 + p * 0.38).toFixed(3)})`;
+          }
+          if (p > 0) {
+            if (bowHandle) bowHandle.classList.remove("is-idle");
+            if (loopL) loopL.style.transform = `scaleX(${(1 - p * 0.22).toFixed(3)}) scaleY(${(1 - p * 0.06).toFixed(3)})`;
+            if (loopR) loopR.style.transform = `scaleX(${(1 - p * 0.22).toFixed(3)}) scaleY(${(1 - p * 0.06).toFixed(3)})`;
+            if (tailL) tailL.style.transform = `translateY(${(p * 18).toFixed(1)}px) scaleY(${(1 + p * 0.12).toFixed(3)})`;
+            if (tailR) tailR.style.transform = `translateY(${(p * 18).toFixed(1)}px) scaleY(${(1 + p * 0.12).toFixed(3)})`;
+            if (knot) knot.style.transform = `scale(${(1 - p * 0.08).toFixed(3)}) translateY(${(p * 4).toFixed(1)}px)`;
+          } else {
+            if (bowHandle) bowHandle.classList.add("is-idle");
+            if (loopL) loopL.style.transform = "";
+            if (loopR) loopR.style.transform = "";
+            if (tailL) tailL.style.transform = "";
+            if (tailR) tailR.style.transform = "";
+            if (knot) knot.style.transform = "";
           }
         }
 
@@ -1070,7 +1500,7 @@
           canvas.height = window.innerHeight * dpr;
           ctx.scale(dpr, dpr);
 
-          const count = isMobile ? 18 : 36;
+          const count = isMobile ? 16 : 34;
           const cx = window.innerWidth / 2;
           const cy = window.innerHeight * 0.5;
           const particles = Array.from({ length: count }, (_, i) => {
@@ -1136,10 +1566,14 @@
           isUntying = true;
           isDragging = false;
           if (dragBar) dragBar.style.width = "100%";
-          if (doorLeft) { doorLeft.style.transition = ""; doorLeft.style.transform = ""; }
-          if (doorRight) { doorRight.style.transition = ""; doorRight.style.transform = ""; }
 
           playMusicNow();
+
+          if (loopL) loopL.style.transform = "";
+          if (loopR) loopR.style.transform = "";
+          if (tailL) tailL.style.transform = "";
+          if (tailR) tailR.style.transform = "";
+          if (knot) knot.style.transform = "";
 
           if (instant || prefersReducedMotion) {
             isOpened = true;
@@ -1152,25 +1586,24 @@
 
           if (navigator.vibrate) navigator.vibrate(15);
           if (gatefold) gatefold.classList.add("phase-untie");
-          if (seamGlow) seamGlow.style.opacity = "1";
 
           setTimeout(() => {
             if (gatefold) gatefold.classList.add("phase-doors");
             if (daylightVeil) daylightVeil.classList.add("is-parted");
             triggerShimmerBurst();
             triggerHeroEntrance();
-          }, 160);
+          }, 300);
 
           setTimeout(() => {
             if (gatefold) gatefold.style.opacity = "0";
             unlockScroll();
-          }, 1080);
+          }, 1150);
 
           setTimeout(() => {
             isOpened = true;
             if (gatefold) gatefold.style.display = "none";
             if (daylightVeil) daylightVeil.style.display = "none";
-          }, 1520);
+          }, 1580);
         }
 
         if (bowHandle) {
@@ -1197,7 +1630,7 @@
             if (!isDragging || isUntying || isOpened) return;
             isDragging = false;
             const dy = Math.abs(e.clientY - dragStartY);
-            if (dy < 16 || dragProgress >= 0.5) startUntieSequence(false);
+            if (dy < 16 || dragProgress >= 0.55) startUntieSequence(false);
             else { dragProgress = 0; applyDragTension(0); }
           });
           bowHandle.addEventListener("keydown", (e) => {
