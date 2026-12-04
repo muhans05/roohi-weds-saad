@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2a0711" />
   <title>Roohi Weds Saad — Baraat Invitation | December 30, 2026</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232D0712'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23E2C27D' stroke-width='2.2'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='24' font-weight='600' fill='%23E2C27D'%3ER%26amp%3BS%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="On behalf of the late Akhtar Mehmood, his sons cordially invite you to grace the auspicious occasion of the Baraat of their beloved sister Roohi with Saad on Wednesday, December 30, 2026 at Pearl Palace Event Complex, Lahore." />
@@ -17,10 +18,15 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
+  <!-- Preload textures if present in repo root -->
+  <link rel="preload" as="image" href="band-tile.webp" />
+  <link rel="preload" as="image" href="velvet.webp" />
+  <link rel="preload" as="image" href="velvet-plain.webp" />
+
   <!-- Editorial & Bilingual Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -62,6 +68,14 @@
   </script>
 
   <style>
+    :root {
+      --gold: #d8b673;
+      --gold-hi: #f4e2b4;
+      --gold-lo: #a9803f;
+      --ivory: #FAF6EE;
+      --wine: #3a0b18;
+    }
+
     html.gate-locked,
     body.gate-locked {
       overflow: hidden !important;
@@ -97,265 +111,258 @@
     }
 
     /* =========================================================================
-       1. SMOOTH 3D QUILTED VELVET GATEFOLD & LUXURY TRANSITION
+       1. MUGHAL VELVET DOORS & 3D WEBGL SATIN RIBBON (60 FPS OPTIMIZED)
        ========================================================================= */
-    #gatefold {
+    .intro {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100dvh;
+      inset: 0;
       z-index: 9999;
       overflow: hidden;
-      perspective: 2200px;
+      background: #160309;
       touch-action: none;
       overscroll-behavior: none;
-      background: transparent;
       user-select: none;
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
       opacity: 1;
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intro.is-gone { display: none; }
+    .intro.is-opening {
+      background: transparent;
+      transition: background 0.45s ease 0.12s;
     }
 
-    #gatefold.is-fading {
-      opacity: 0;
-    }
-
-    #bow-backlight {
+    /* 1. Expanding golden light slit growing out of the door seam */
+    .spill {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: clamp(170px, 26vw, 280px);
-      height: clamp(170px, 26vw, 280px);
-      transform: translate3d(-50%, -50%, 0) scale(1);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 228, 162, 0.62) 0%, rgba(224, 170, 88, 0.24) 42%, rgba(112, 22, 46, 0) 74%);
+      inset: 0;
       pointer-events: none;
-      z-index: 26;
-      opacity: 0.82;
-      will-change: transform, opacity;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #gatefold.phase-untie #bow-backlight {
-      animation: none !important;
-      opacity: 1;
-      transform: translate3d(-50%, -50%, 0) scale(1.65);
-    }
-    #gatefold.phase-doors #bow-backlight {
+      z-index: 1;
       opacity: 0;
-      transform: translate3d(-50%, -50%, 0) scale(1.9);
+      transform-origin: 50% 50%;
+      transform: scale3d(0.05, 1, 1);
+      background: radial-gradient(
+        ellipse 34% 82% at 50% 50%,
+        rgba(255, 248, 224, 0.98) 0%,
+        rgba(255, 232, 182, 0.58) 38%,
+        rgba(232, 186, 108, 0.16) 66%,
+        transparent 85%
+      );
+      will-change: transform, opacity;
+      transition:
+        transform 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+        opacity 0.65s ease 0.02s;
+    }
+    .intro.is-opening .spill {
+      opacity: 1;
+      transform: scale3d(1.3, 1, 1);
     }
 
-    .door-left,
-    .door-right {
+    .stage {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      perspective: 1900px;
+      perspective-origin: 50% 46%;
+    }
+
+    .door {
       position: absolute;
       top: 0;
-      width: 50.25%;
-      height: 100%;
-      z-index: 10;
-      background-color: #360814;
-      will-change: transform;
+      bottom: 0;
+      width: 50.15%;
+      transform-style: preserve-3d;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transition: transform 1.45s cubic-bezier(0.22, 0.12, 0.14, 1);
+      will-change: transform;
       overflow: hidden;
     }
+    .door--l { left: 0; transform-origin: 0 50%; }
+    .door--r { right: 0; transform-origin: 100% 50%; }
 
-    .door-left {
-      left: 0;
-      transform-origin: left center;
-      box-shadow: inset -12px 0 26px rgba(8, 1, 3, 0.65);
-    }
-
-    .door-right {
-      right: 0;
-      transform-origin: right center;
-      box-shadow: inset 12px 0 26px rgba(8, 1, 3, 0.65);
-    }
-
-    .velvet-surface {
-      position: absolute;
-      inset: 0;
-      background-color: #360814;
-      background-repeat: repeat;
-      background-size: 68px 68px;
-      pointer-events: none;
-    }
-
-    .door-left .velvet-lighting {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 95% 48%, rgba(145, 34, 60, 0.35) 0%, rgba(78, 14, 30, 0.14) 48%, rgba(16, 2, 6, 0.68) 100%),
-        linear-gradient(180deg, rgba(16, 2, 6, 0.4) 0%, rgba(255, 224, 185, 0.03) 45%, rgba(14, 2, 6, 0.5) 100%);
-    }
-
-    .door-right .velvet-lighting {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 5% 48%, rgba(145, 34, 60, 0.35) 0%, rgba(78, 14, 30, 0.14) 48%, rgba(16, 2, 6, 0.68) 100%),
-        linear-gradient(180deg, rgba(16, 2, 6, 0.4) 0%, rgba(255, 224, 185, 0.03) 45%, rgba(14, 2, 6, 0.5) 100%);
-    }
-
-    #gatefold.phase-doors .door-left { transform: rotateY(104deg); }
-    #gatefold.phase-doors .door-right { transform: rotateY(-104deg); }
-
-    #daylight-veil {
-      position: fixed;
-      inset: 0;
-      z-index: 48;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(255, 240, 198, 0.24) 0%, rgba(24, 3, 10, 0.42) 56%, rgba(16, 2, 6, 0.78) 100%);
-      opacity: 1;
-      will-change: opacity, transform;
-      transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1), transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #daylight-veil.is-parted {
-      opacity: 0;
-      transform: scale(1.08);
-    }
-
-    /* =========================================================================
-       2. WOVEN CHAMPAGNE SILK RIBBON & 4-LOOP BOW
-       ========================================================================= */
-    #ribbon-layer {
+    .door canvas,
+    .door svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 30;
-      pointer-events: none;
-    }
-
-    .ribbon-band-left,
-    .ribbon-band-right {
-      position: absolute;
-      top: 50%;
-      width: 50%;
-      height: clamp(44px, 6.2vh, 58px);
-      transform: translate3d(0, -50%, 0);
-      border-top: 1px solid rgba(255, 246, 228, 0.36);
-      border-bottom: 1px solid rgba(62, 42, 20, 0.62);
-      box-shadow:
-        0 14px 22px rgba(8, 1, 3, 0.68),
-        inset 0 2px 3px rgba(255, 250, 238, 0.25),
-        inset 0 -2px 5px rgba(78, 56, 30, 0.28);
-      will-change: transform, opacity;
-      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .ribbon-band-left {
-      left: 0;
-      background-image:
-        linear-gradient(90deg, rgba(16, 2, 6, 0.28) 0%, rgba(16, 2, 6, 0) 22%, rgba(255, 245, 225, 0.06) 72%, rgba(30, 12, 6, 0.22) 100%),
-        linear-gradient(180deg, #967B58 0%, #C8B18E 10%, #E3D2B6 28%, #EEDFC6 46%, #DFCCA9 68%, #BDA37D 88%, #856A48 97%, #5E462B 100%);
-    }
-    .ribbon-band-right {
-      right: 0;
-      background-image:
-        linear-gradient(270deg, rgba(16, 2, 6, 0.28) 0%, rgba(16, 2, 6, 0) 22%, rgba(255, 245, 225, 0.06) 72%, rgba(30, 12, 6, 0.22) 100%),
-        linear-gradient(180deg, #967B58 0%, #C8B18E 10%, #E3D2B6 28%, #EEDFC6 46%, #DFCCA9 68%, #BDA37D 88%, #856A48 97%, #5E462B 100%);
-    }
-
-    #gatefold.phase-untie .ribbon-band-left { transform: translate3d(-108%, -50%, 0); opacity: 0; }
-    #gatefold.phase-untie .ribbon-band-right { transform: translate3d(108%, -50%, 0); opacity: 0; }
-
-    #bow-handle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate3d(-50%, -44%, 0);
-      width: clamp(280px, 44vw, 440px);
-      pointer-events: auto;
-      cursor: grab;
-      touch-action: none;
-      z-index: 35;
-      will-change: transform, opacity;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
-    }
-    @media (max-width: 639px) {
-      #bow-handle {
-        width: clamp(265px, 82vw, 355px);
-      }
-    }
-    #bow-handle:active { cursor: grabbing; }
-
-    @keyframes bowBreatheSmooth {
-      0%, 100% { transform: scale3d(1, 1, 1) rotate(0.02deg); }
-      50% { transform: scale3d(1.022, 1.022, 1) rotate(0.02deg); }
-    }
-
-    #satin-bow-svg {
-      width: 100%;
-      height: auto;
       display: block;
-      overflow: visible;
-      transform-origin: center center;
-      will-change: transform;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+    }
+    .door.is-rasterized svg {
+      display: none;
     }
 
-    #bow-handle.is-idle #satin-bow-svg {
-      animation: bowBreatheSmooth 4.2s ease-in-out infinite;
-    }
-
-    #gatefold.phase-untie #bow-handle #satin-bow-svg {
-      animation: none;
-    }
-
-    .bow-part {
-      transition: opacity 0.35s ease;
-    }
-
-    #gatefold.phase-untie #bow-handle {
-      opacity: 0;
-      transform: translate3d(-50%, -44%, 0) scale(0.92);
-      pointer-events: none;
-    }
-
-    #gatefold-ui {
+    .door-shade {
       position: absolute;
       inset: 0;
-      z-index: 40;
+      background: #0d0105;
+      opacity: 0;
       pointer-events: none;
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
     }
-    #gatefold.phase-untie #gatefold-ui { opacity: 0; }
 
-    .gold-foil-text {
-      background: linear-gradient(135deg, #CFA65B 0%, #FFF7E0 36%, #D7B166 56%, #F7E5BC 78%, #A87E36 100%);
+    /* 2. Tighter, snappier 1.7s swing + earlier seamless fade */
+    .intro.is-opening .door {
+      transition: transform 1.7s cubic-bezier(0.55, 0.02, 0.18, 1);
+    }
+    .intro.is-opening .door--r { transition-delay: 0.05s; }
+    .intro.is-opening .door--l { transform: rotateY(86deg); }
+    .intro.is-opening .door--r { transform: rotateY(-86deg); }
+    .intro.is-opening .door-shade {
+      opacity: 0.72;
+      transition: opacity 1.7s cubic-bezier(0.55, 0.02, 0.18, 1);
+    }
+    .intro.is-fading {
+      opacity: 0;
+      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    /* Top controls on the closed doors */
+    .intro-topbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: auto;
+      transition: opacity 0.42s ease;
+    }
+    .intro.is-untying .intro-topbar {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Lettering on closed doors */
+    .lettering {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+    }
+    .lettering--top { top: 10.5%; }
+    .lettering--bot { bottom: 7.5%; }
+    .lettering::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(560px, 92vw);
+      height: 190%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(22, 2, 8, 0.55), transparent);
+      z-index: -1;
+    }
+
+    .gilt {
+      background: linear-gradient(180deg, var(--gold-hi) 0%, #e6c78a 45%, var(--gold-lo) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      text-shadow: 0 2px 10px rgba(226, 194, 125, 0.15);
+      text-shadow: 0 1px 2px rgba(10, 0, 4, 0.5);
     }
+    .l-bism { font-family: 'Amiri', serif; font-size: clamp(22px, 3.2vw, 32px); margin: 0; line-height: 1.5; }
+    .l-eyebrow { font: 500 clamp(10px, 1vw, 12px)/1.4 'Montserrat', system-ui, sans-serif; letter-spacing: 0.3em; margin: 0.55em 0 0; color: #f1e4cc; }
+    .l-names { font-family: 'Cinzel', Georgia, serif; font-weight: 500; font-size: clamp(26px, 4.6vw, 46px); letter-spacing: 0.14em; margin: 0; }
+    .l-date { font-family: 'Cinzel', Georgia, serif; font-size: clamp(12px, 1.1vw, 14px); letter-spacing: 0.32em; margin: 0.65em 0 0; color: #e4cf9f; }
+    .l-rule { width: 130px; height: 1px; margin: 14px auto 12px; background: linear-gradient(90deg, transparent, rgba(216, 182, 115, 0.8), transparent); }
+    .l-cue { font: 500 clamp(10px, 0.95vw, 11px)/1.6 'Montserrat', system-ui, sans-serif; letter-spacing: 0.24em; color: #f1e4cc; margin: 0; }
+    .l-cue .arrow { display: block; font-size: 14px; animation: nudge 2.4s ease-in-out infinite; }
+    @keyframes nudge { 0%, 60%, 100% { transform: translate3d(0, 0, 0); } 30% { transform: translate3d(0, 4px, 0); } }
+    @keyframes arrowFadeMobile { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
 
-    @keyframes gentleBounce {
-      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.75; }
-      50% { transform: translate3d(0, 5px, 0); opacity: 1; }
+    /* Ribbon canvases & grab area */
+    .ribbon {
+      --bow-w: min(74vw, 50vh, 480px);
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46%;
+      height: 0;
+      z-index: 8;
     }
-    .chevron-bounce { animation: gentleBounce 2.1s ease-in-out infinite; }
-    #gatefold.phase-untie .chevron-bounce { animation: none !important; }
-
-    #burst-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      z-index: 10000;
+    .glow {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: calc(var(--bow-w) * 0.64);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform: translate3d(-50%, -52%, 0);
       pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(circle, rgba(255, 198, 128, 0.52), rgba(255, 150, 90, 0.14) 42%, transparent 70%);
+      animation: breathe 4.6s ease-in-out infinite;
+    }
+    @keyframes breathe { 50% { opacity: 0.65; } }
+
+    .grab {
+      position: absolute;
+      left: 50%;
+      top: calc(var(--bow-w) * -0.34);
+      width: calc(var(--bow-w) * 1.04);
+      height: calc(var(--bow-w) * 0.98);
+      transform: translateX(-50%);
+      cursor: grab;
+      border-radius: 40%;
+      outline: none;
+      z-index: 9;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .grab:focus-visible { box-shadow: 0 0 0 2px var(--gold-hi); }
+    .intro.is-dragging .grab { cursor: grabbing; }
+    .intro.is-untying .glow { opacity: 0; transition: opacity 0.5s ease; animation: none; }
+    .intro.is-untying .lettering { opacity: 0; }
+    .intro.is-untying .lettering--top { transform: translate3d(0, -10px, 0); }
+    .intro.is-untying .lettering--bot { transform: translate3d(0, 10px, 0); }
+
+    /* 4. Half-resolution shadow canvas with ZERO heavy CSS blur filter */
+    .silk,
+    .silk-shadow {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .silk-shadow { z-index: 6; opacity: 0.44; }
+    .silk { z-index: 7; }
+    .intro.no-gl .l-cue { visibility: hidden; }
+
+    /* 3. "Camera through the door" depth glide on the invitation behind */
+    #hero-frame-inner {
+      transform: scale3d(0.95, 0.95, 1);
+      opacity: 0.4;
+      will-change: transform, opacity;
+      transition:
+        transform 1.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.15s ease;
+    }
+    body.is-open #hero-frame-inner {
+      transform: scale3d(1, 1, 1);
+      opacity: 1;
+    }
+
+    @media (hover: none), (max-width: 768px) {
+      .l-cue .arrow {
+        animation: arrowFadeMobile 2.2s ease-in-out infinite !important;
+      }
     }
 
     /* =========================================================================
-       3. LUXURY EDITORIAL INSIDE & SMOOTH SCROLL MATERIALIZATION
+       2. LUXURY EDITORIAL INSIDE & SMOOTH SCROLL MATERIALIZATION
        ========================================================================= */
     .cotton-hero {
       background-color: #FAF6EE;
@@ -438,23 +445,22 @@
 
     .hero-stagger {
       opacity: 0;
-      transform: translate3d(0, 20px, 0) scale(0.988);
+      transform: translate3d(0, 18px, 0);
       will-change: opacity, transform;
       transition:
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.98s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hero-stagger.is-visible {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(0, 0, 0);
     }
 
-    .delay-1 { transition-delay: 110ms; }
-    .delay-2 { transition-delay: 220ms; }
-    .delay-3 { transition-delay: 330ms; }
-    .delay-4 { transition-delay: 440ms; }
-    .delay-5 { transition-delay: 550ms; }
-    .delay-6 { transition-delay: 660ms; }
+    .delay-1 { transition-delay: 100ms; }
+    .delay-2 { transition-delay: 200ms; }
+    .delay-3 { transition-delay: 300ms; }
+    .delay-4 { transition-delay: 400ms; }
+    .delay-5 { transition-delay: 500ms; }
 
     .cd-slot {
       position: relative;
@@ -486,39 +492,14 @@
       line-height: 2.15 !important;
     }
 
-    /* 100% ristefri mobil-fiks: kun lysstyrke (opacity) i hvilemodus på mobil */
-    @keyframes glowPulseMobile {
-      0%, 100% { opacity: 0.55; }
-      50% { opacity: 0.95; }
-    }
-
-    @keyframes arrowFadeMobile {
-      0%, 100% { opacity: 0.35; }
-      50% { opacity: 1; }
-    }
-
-    @media (hover: none), (max-width: 768px) {
-      #bow-handle.is-idle,
-      #bow-handle.is-idle #satin-bow-svg {
-        animation: none !important;
-      }
-
-      #bow-backlight {
-        animation: glowPulseMobile 3.8s ease-in-out infinite;
-      }
-
-      .chevron-bounce {
-        animation: arrowFadeMobile 2.2s ease-in-out infinite !important;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .scroll-reveal, .hero-stagger { opacity: 1 !important; transform: none !important; }
+      .scroll-reveal, .hero-stagger, #hero-frame-inner { opacity: 1 !important; transform: none !important; }
+      .intro.is-opening .door { transition: opacity 0.4s; opacity: 0; transform: none !important; }
     }
   </style>
 </head>
@@ -527,219 +508,57 @@
   <!-- HIDDEN NATIVE HTML5 MP4 AUDIO TRACK -->
   <video id="bgMusicMedia" src="/baarat/video_1.mp4" playsinline webkit-playsinline loop preload="auto" style="position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;" aria-hidden="true"></video>
 
-  <!-- GOLDEN SUNLIGHT BLOOM VEIL OVER HERO -->
-  <div id="daylight-veil" aria-hidden="true"></div>
-
   <!-- =========================================================================
-       1. SMOOTH 3D QUILTED VELVET GATEFOLD & 4-LOOP SATIN BOW
+       1. MUGHAL CARVED VELVET DOORS & 3D WEBGL SATIN RIBBON
        ========================================================================= -->
-  <div id="gatefold" role="dialog" aria-modal="true" aria-label="Roohi Weds Saad Baraat Invitation Cover">
-    <div id="bow-backlight" aria-hidden="true"></div>
+  <div class="intro is-idle" id="intro" role="dialog" aria-modal="true" aria-label="Roohi and Saad — the Baraat invitation">
+    <div class="spill" aria-hidden="true"></div>
 
-    <!-- LEFT VELVET DOOR -->
-    <div class="door-left" aria-hidden="true">
-      <div class="velvet-surface"></div>
-      <div class="velvet-lighting"></div>
-      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 1000" preserveAspectRatio="none" fill="none">
-        <defs>
-          <linearGradient id="doorGoldL" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#F2D79B" stop-opacity="0.72" />
-            <stop offset="50%" stop-color="#C59B4E" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#F2D79B" stop-opacity="0.72" />
-          </linearGradient>
-        </defs>
-        <path d="M22 22 H486 V978 H22 Z" stroke="url(#doorGoldL)" stroke-width="1.4" />
-        <path d="M35 35 H476 V965 H35 Z" stroke="url(#doorGoldL)" stroke-width="0.8" />
-        <path d="M35 154 C140 154, 275 122, 476 44" stroke="url(#doorGoldL)" stroke-width="1.05" />
-        <path d="M35 846 C140 846, 275 878, 476 956" stroke="url(#doorGoldL)" stroke-width="1.05" />
-        <circle cx="56" cy="944" r="3" fill="#E2C27D" fill-opacity="0.55" />
-      </svg>
-    </div>
-
-    <!-- RIGHT VELVET DOOR -->
-    <div class="door-right" aria-hidden="true">
-      <div class="velvet-surface"></div>
-      <div class="velvet-lighting"></div>
-      <svg class="absolute inset-0 w-full h-full pointer-events-none -scale-x-100" viewBox="0 0 500 1000" preserveAspectRatio="none" fill="none">
-        <defs>
-          <linearGradient id="doorGoldR" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#F2D79B" stop-opacity="0.72" />
-            <stop offset="50%" stop-color="#C59B4E" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#F2D79B" stop-opacity="0.72" />
-          </linearGradient>
-        </defs>
-        <path d="M22 22 H486 V978 H22 Z" stroke="url(#doorGoldR)" stroke-width="1.4" />
-        <path d="M35 35 H476 V965 H35 Z" stroke="url(#doorGoldR)" stroke-width="0.8" />
-        <path d="M35 154 C140 154, 275 122, 476 44" stroke="url(#doorGoldR)" stroke-width="1.05" />
-        <path d="M35 846 C140 846, 275 878, 476 956" stroke="url(#doorGoldR)" stroke-width="1.05" />
-        <circle cx="56" cy="944" r="3" fill="#E2C27D" fill-opacity="0.55" />
-      </svg>
-    </div>
-
-    <!-- WOVEN CHAMPAGNE SILK RIBBON & 4-LOOP BOW -->
-    <div id="ribbon-layer">
-      <div class="ribbon-band-left" aria-hidden="true"></div>
-      <div class="ribbon-band-right" aria-hidden="true"></div>
-
-      <div id="bow-handle" class="is-idle" role="button" tabindex="0" aria-label="Pull down or tap ribbon to untie and open the invitation">
-        <svg id="satin-bow-svg" viewBox="0 0 460 350" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="cavL" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#352210" />
-              <stop offset="50%" stop-color="#614628" />
-              <stop offset="100%" stop-color="#8C6E48" />
-            </linearGradient>
-            <linearGradient id="cavR" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#352210" />
-              <stop offset="50%" stop-color="#614628" />
-              <stop offset="100%" stop-color="#8C6E48" />
-            </linearGradient>
-
-            <linearGradient id="upLoopL" x1="8%" y1="12%" x2="94%" y2="86%">
-              <stop offset="0%" stop-color="#B99C74" />
-              <stop offset="22%" stop-color="#E7D7BC" />
-              <stop offset="44%" stop-color="#FBF4E7" />
-              <stop offset="68%" stop-color="#D4BC96" />
-              <stop offset="88%" stop-color="#9A7B52" />
-              <stop offset="100%" stop-color="#5A4022" />
-            </linearGradient>
-            <linearGradient id="upLoopR" x1="92%" y1="12%" x2="6%" y2="86%">
-              <stop offset="0%" stop-color="#B99C74" />
-              <stop offset="22%" stop-color="#E7D7BC" />
-              <stop offset="44%" stop-color="#FBF4E7" />
-              <stop offset="68%" stop-color="#D4BC96" />
-              <stop offset="88%" stop-color="#9A7B52" />
-              <stop offset="100%" stop-color="#5A4022" />
-            </linearGradient>
-
-            <linearGradient id="lowLoopL" x1="10%" y1="15%" x2="92%" y2="85%">
-              <stop offset="0%" stop-color="#8E704A" />
-              <stop offset="28%" stop-color="#D9C39F" />
-              <stop offset="54%" stop-color="#F3E6D1" />
-              <stop offset="78%" stop-color="#B89A70" />
-              <stop offset="100%" stop-color="#4D351B" />
-            </linearGradient>
-            <linearGradient id="lowLoopR" x1="90%" y1="15%" x2="8%" y2="85%">
-              <stop offset="0%" stop-color="#8E704A" />
-              <stop offset="28%" stop-color="#D9C39F" />
-              <stop offset="54%" stop-color="#F3E6D1" />
-              <stop offset="78%" stop-color="#B89A70" />
-              <stop offset="100%" stop-color="#4D351B" />
-            </linearGradient>
-
-            <linearGradient id="tailL" x1="20%" y1="0%" x2="80%" y2="100%">
-              <stop offset="0%" stop-color="#4E361C" />
-              <stop offset="16%" stop-color="#B79A72" />
-              <stop offset="46%" stop-color="#EFE1C8" />
-              <stop offset="74%" stop-color="#CEB48E" />
-              <stop offset="100%" stop-color="#8C6D46" />
-            </linearGradient>
-            <linearGradient id="tailR" x1="80%" y1="0%" x2="20%" y2="100%">
-              <stop offset="0%" stop-color="#4E361C" />
-              <stop offset="16%" stop-color="#B79A72" />
-              <stop offset="46%" stop-color="#EFE1C8" />
-              <stop offset="74%" stop-color="#CEB48E" />
-              <stop offset="100%" stop-color="#8C6D46" />
-            </linearGradient>
-
-            <linearGradient id="knotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#6B4F2E" />
-              <stop offset="24%" stop-color="#DEC8A5" />
-              <stop offset="48%" stop-color="#FAF2E4" />
-              <stop offset="76%" stop-color="#C0A37A" />
-              <stop offset="100%" stop-color="#533B1E" />
-            </linearGradient>
-          </defs>
-
-          <g id="bow-tail-left" class="bow-part">
-            <path d="M214 150 C192 200, 166 258, 134 322 L172 298 L194 330 C212 268, 224 208, 229 154 Z" fill="url(#tailL)" />
-            <path d="M212 164 C194 212, 174 260, 154 300" stroke="#FFFBF2" stroke-opacity="0.34" stroke-width="5" stroke-linecap="round" />
-            <path d="M222 164 C210 212, 198 262, 186 308" stroke="#3D2712" stroke-opacity="0.28" stroke-width="2.5" stroke-linecap="round" />
-          </g>
-
-          <g id="bow-tail-right" class="bow-part">
-            <path d="M246 150 C268 200, 294 258, 326 322 L288 298 L266 330 C248 268, 236 208, 231 154 Z" fill="url(#tailR)" />
-            <path d="M248 164 C266 212, 286 260, 306 300" stroke="#FFFBF2" stroke-opacity="0.34" stroke-width="5" stroke-linecap="round" />
-            <path d="M238 164 C250 212, 262 262, 274 308" stroke="#3D2712" stroke-opacity="0.28" stroke-width="2.5" stroke-linecap="round" />
-          </g>
-
-          <g id="bow-loop-left" class="bow-part">
-            <path d="M222 138 C164 134, 72 150, 68 202 C65 248, 152 238, 222 160 Z" fill="url(#cavL)" />
-            <path d="M222 142 C164 142, 76 160, 78 206 C80 242, 158 228, 222 158 Z" fill="url(#lowLoopL)" />
-            <path d="M202 156 C158 168, 114 184, 92 200" stroke="#FFFBF2" stroke-opacity="0.38" stroke-width="6" stroke-linecap="round" />
-            <path d="M208 160 C168 184, 128 208, 102 218" stroke="#3B2410" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round" />
-
-            <path d="M222 128 C166 56, 62 22, 46 84 C34 132, 128 158, 222 140 Z" fill="url(#cavL)" />
-            <path d="M222 122 C162 42, 56 20, 50 82 C46 128, 134 146, 222 134 Z" fill="url(#upLoopL)" />
-            <path d="M204 114 C156 68, 102 48, 68 68" stroke="#FFFBF2" stroke-opacity="0.42" stroke-width="7" stroke-linecap="round" />
-            <path d="M206 128 C156 108, 104 102, 70 112" stroke="#422A12" stroke-opacity="0.28" stroke-width="3.2" stroke-linecap="round" />
-          </g>
-
-          <g id="bow-loop-right" class="bow-part">
-            <path d="M238 138 C296 134, 388 150, 392 202 C395 248, 308 238, 238 160 Z" fill="url(#cavR)" />
-            <path d="M238 142 C296 142, 384 160, 382 206 C380 242, 302 228, 238 158 Z" fill="url(#lowLoopR)" />
-            <path d="M258 156 C302 168, 346 184, 368 200" stroke="#FFFBF2" stroke-opacity="0.38" stroke-width="6" stroke-linecap="round" />
-            <path d="M252 160 C292 184, 332 208, 358 218" stroke="#3B2410" stroke-opacity="0.3" stroke-width="3" stroke-linecap="round" />
-
-            <path d="M238 128 C294 56, 398 22, 414 84 C426 132, 332 158, 238 140 Z" fill="url(#cavR)" />
-            <path d="M238 122 C298 42, 404 20, 410 82 C414 128, 326 146, 238 134 Z" fill="url(#upLoopR)" />
-            <path d="M256 114 C304 68, 358 48, 392 68" stroke="#FFFBF2" stroke-opacity="0.42" stroke-width="7" stroke-linecap="round" />
-            <path d="M254 128 C304 108, 356 102, 390 112" stroke="#422A12" stroke-opacity="0.28" stroke-width="3.2" stroke-linecap="round" />
-          </g>
-
-          <ellipse cx="230" cy="144" rx="34" ry="34" fill="#1E0E04" fill-opacity="0.48" />
-
-          <g id="bow-knot" class="bow-part">
-            <path d="M209 112 C219 106, 241 106, 251 112 C256 126, 256 152, 251 166 C241 172, 219 172, 209 166 C204 152, 204 126, 209 112 Z" fill="url(#knotGrad)" />
-            <path d="M214 120 Q230 126 246 120" stroke="#FFFBF2" stroke-opacity="0.52" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M213 142 Q230 147 247 142" stroke="#4A3218" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" />
-            <path d="M214 159 Q230 154 246 159" stroke="#3D2610" stroke-opacity="0.38" stroke-width="2.2" stroke-linecap="round" />
-          </g>
-        </svg>
+    <div class="stage" aria-hidden="true">
+      <div class="door door--l" id="doorBoxL">
+        <svg id="doorL"></svg>
+        <canvas id="doorCanvasL"></canvas>
+        <div class="door-shade"></div>
+      </div>
+      <div class="door door--r" id="doorBoxR">
+        <svg id="doorR"></svg>
+        <canvas id="doorCanvasR"></canvas>
+        <div class="door-shade"></div>
       </div>
     </div>
 
-    <div id="gatefold-ui">
-      <div class="absolute top-0 left-0 right-0 px-5 sm:px-7 py-5 flex items-center justify-between pointer-events-auto">
-        <button id="gate-lang-btn" type="button" class="px-4 py-1.5 rounded-full border border-gold-light/45 bg-velvet-deep/80 text-champagne font-sans text-[11px] font-medium tracking-[0.14em] hover:border-gold-light transition-colors">
-          اردو
-        </button>
-        <button id="skip-intro-btn" type="button" class="i18n-text px-4 py-1.5 rounded-full border border-gold-light/45 bg-velvet-deep/80 text-champagne font-sans text-[10px] font-medium tracking-[0.2em] uppercase hover:border-gold-light transition-colors" data-i18n="skip_intro">
-          Skip Intro →
-        </button>
-      </div>
+    <div class="intro-topbar">
+      <button id="gate-lang-btn" type="button" class="px-4 py-1.5 rounded-full border border-gold-light/45 bg-velvet-deep/80 text-champagne font-sans text-[11px] font-medium tracking-[0.14em] hover:border-gold-light transition-colors">
+        اردو
+      </button>
+      <button id="skip-intro-btn" type="button" class="i18n-text px-4 py-1.5 rounded-full border border-gold-light/45 bg-velvet-deep/80 text-champagne font-sans text-[10px] font-medium tracking-[0.2em] uppercase hover:border-gold-light transition-colors" data-i18n="skip_intro">
+        Skip Intro →
+      </button>
+    </div>
 
-      <div class="absolute top-[13%] sm:top-[15%] left-1/2 -translate-x-1/2 text-center w-[min(90vw,560px)]">
-        <p class="font-arabic gold-foil-text text-2xl sm:text-3xl leading-relaxed" dir="rtl">
-          بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
-        </p>
-        <p class="i18n-text font-sans text-[10px] sm:text-[11px] font-medium tracking-[0.34em] uppercase text-champagne/90 mt-2" data-i18n="gate_eyebrow">
-          THE BARAAT INVITATION
-        </p>
-        <div id="gate-guest-pill" class="hidden mt-3 inline-block px-5 py-1 rounded-full border border-gold-light/45 bg-velvet-deep/70">
-          <p id="gate-guest-line" class="font-serif italic text-gold-light text-base sm:text-lg"></p>
-        </div>
+    <div class="lettering lettering--top">
+      <p class="l-bism gilt" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="l-eyebrow i18n-text" data-i18n="gate_eyebrow">THE BARAAT INVITATION</p>
+      <div id="gate-guest-pill" class="hidden mt-3 inline-block px-5 py-1 rounded-full border border-gold-light/45 bg-velvet-deep/75">
+        <p id="gate-guest-line" class="font-serif italic text-gold-light text-base sm:text-lg"></p>
       </div>
+    </div>
 
-      <div class="absolute bottom-[9%] sm:bottom-[11%] left-1/2 -translate-x-1/2 text-center w-[min(90vw,560px)]">
-        <h2 class="gold-foil-text font-cinzel text-2xl sm:text-4xl tracking-[0.26em] uppercase font-semibold">
-          ROOHI &amp; SAAD
-        </h2>
-        <p class="font-cinzel text-[11px] sm:text-xs font-semibold tracking-[0.32em] text-gold-light/90 mt-1.5">
-          30 &middot; XII &middot; 2026
-        </p>
-        <div class="w-32 h-[2px] mx-auto mt-3.5 bg-gold-light/20 rounded-full overflow-hidden">
-          <div id="drag-progress-bar" class="h-full w-0 bg-gradient-to-r from-gold via-gold-light to-ivory transition-[width] duration-75"></div>
-        </div>
-        <div class="chevron-bounce inline-flex items-center justify-center w-6 h-6 mt-2.5 text-gold-light">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M19 12l-7 7-7-7" />
-          </svg>
-        </div>
-        <p class="i18n-text font-sans text-[10px] font-medium tracking-[0.26em] uppercase text-champagne/85 mt-1" data-i18n="gate_prompt">
-          PULL DOWN OR TAP RIBBON TO UNTIE
-        </p>
-      </div>
+    <canvas class="silk-shadow" id="silkShadow"></canvas>
+    <canvas class="silk" id="silk"></canvas>
+    <div class="ribbon" id="ribbon">
+      <div class="glow" aria-hidden="true"></div>
+      <button class="grab" id="grab" type="button" aria-label="Pull the ribbon to untie it and open the invitation"></button>
+    </div>
+
+    <div class="lettering lettering--bot">
+      <p class="l-names gilt">ROOHI &amp; SAAD</p>
+      <p class="l-date">30 &middot; XII &middot; 2026</p>
+      <div class="l-rule"></div>
+      <p class="l-cue">
+        <span class="arrow" aria-hidden="true">↓</span>
+        <span class="i18n-text" data-i18n="gate_prompt">PULL THE RIBBON OR TAP TO UNTIE</span>
+      </p>
     </div>
   </div>
 
@@ -772,7 +591,7 @@
 
     <!-- CHAPTER 1 — SUNLIT IVORY HERO -->
     <section id="chapter-hero" class="cotton-hero relative min-h-[100dvh] w-full flex flex-col items-center justify-center px-4 sm:px-10 py-10 sm:py-14 overflow-hidden">
-      <div class="relative z-10 w-full max-w-[940px] mx-auto px-5 sm:px-14 lg:px-20 pt-16 sm:pt-22 pb-14 sm:pb-16 text-center">
+      <div id="hero-frame-inner" class="relative z-10 w-full max-w-[940px] mx-auto px-5 sm:px-14 lg:px-20 pt-16 sm:pt-22 pb-14 sm:pb-16 text-center">
 
         <svg id="hero-arch-svg" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 940 1080" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <defs>
@@ -1138,71 +957,14 @@
         ],
         music: {
           src: "/baarat/video_1.mp4",
-          defaultVolume: 0.65
+          targetVolume: 0.65,
+          fadeMs: 1500
         }
       };
 
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isMobile = window.innerWidth < 768;
       let toastTimer = null;
-
-      function buildVelvetTile() {
-        try {
-          const size = 68;
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return;
-
-          ctx.fillStyle = "#3E0A17";
-          ctx.fillRect(0, 0, size, size);
-
-          const centers = [[size / 2, size / 2], [0, 0], [size, 0], [0, size], [size, size]];
-          for (const [cx, cy] of centers) {
-            const g = ctx.createRadialGradient(cx - 4, cy - 5, 1, cx, cy, size * 0.42);
-            g.addColorStop(0, "rgba(118, 28, 48, 0.34)");
-            g.addColorStop(0.55, "rgba(68, 12, 26, 0.08)");
-            g.addColorStop(1, "rgba(18, 2, 7, 0.38)");
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, size, size);
-          }
-
-          const imgData = ctx.getImageData(0, 0, size, size);
-          const data = imgData.data;
-          let seed = 4242;
-          const rand = () => {
-            seed = (seed * 16807) % 2147483647;
-            return (seed - 1) / 2147483646;
-          };
-          for (let i = 0; i < data.length; i += 4) {
-            const n = (rand() - 0.5) * 18;
-            data[i] = Math.max(14, Math.min(115, data[i] + n * 1.1));
-            data[i + 1] = Math.max(2, Math.min(34, data[i + 1] + n * 0.32));
-            data[i + 2] = Math.max(6, Math.min(48, data[i + 2] + n * 0.48));
-          }
-          ctx.putImageData(imgData, 0, 0);
-
-          const drawGrid = (ox, oy, color, width) => {
-            ctx.strokeStyle = color;
-            ctx.lineWidth = width;
-            ctx.beginPath();
-            ctx.moveTo(0 + ox, size / 2 + oy);
-            ctx.lineTo(size / 2 + ox, 0 + oy);
-            ctx.lineTo(size + ox, size / 2 + oy);
-            ctx.lineTo(size / 2 + ox, size + oy);
-            ctx.closePath();
-            ctx.stroke();
-          };
-          drawGrid(0, 0, "rgba(14, 1, 5, 0.65)", 1.9);
-          drawGrid(0.9, 0.9, "rgba(218, 168, 108, 0.16)", 0.75);
-
-          const tileUrl = canvas.toDataURL("image/jpeg", 0.88);
-          document.querySelectorAll(".velvet-surface").forEach((el) => {
-            el.style.backgroundImage = `url(${tileUrl})`;
-          });
-        } catch {}
-      }
 
       function showToast(msg) {
         const t = $("toast");
@@ -1223,7 +985,7 @@
         en: {
           skip_intro: "Skip Intro →",
           gate_eyebrow: "THE BARAAT INVITATION",
-          gate_prompt: "PULL DOWN OR TAP RIBBON TO UNTIE",
+          gate_prompt: "PULL THE RIBBON OR TAP TO UNTIE",
           music_label: "Wedding Piano",
           hero_for: "Honoured Guests",
           intro_1: "IN THIS WORLD AND THE NEXT",
@@ -1274,7 +1036,7 @@
         ur: {
           skip_intro: "← تعارف چھوڑیں",
           gate_eyebrow: "دعوتِ بارات",
-          gate_prompt: "کھولنے کے لیے ربن نیچے کھینچیں یا کلک کریں",
+          gate_prompt: "کھولنے کے لیے ربن کھینچیں یا کلک کریں",
           music_label: "پیانو",
           hero_for: "معزز مہمانانِ گرامی",
           intro_1: "اس دنیا اور آخرت میں",
@@ -1324,8 +1086,12 @@
         }
       };
 
+      /* =====================================================================
+         5. SMOOTH 1.5s AUDIO FADE-IN FOR REAL MP4 TRACK
+         ===================================================================== */
       let currentLang = "en";
       let userPausedMusic = false;
+      let fadeRaf = null;
 
       function updateMusicUI() {
         const media = $("bgMusicMedia");
@@ -1338,18 +1104,40 @@
         if (btn) btn.style.opacity = playing ? "1" : "0.78";
       }
 
-      function playMusicNow() {
+      function fadeVolumeTo(media, target, durationMs) {
+        if (fadeRaf) cancelAnimationFrame(fadeRaf);
+        const startVol = media.volume;
+        const t0 = performance.now();
+        function tick(now) {
+          if (media.paused || userPausedMusic) return;
+          const p = Math.min(1, (now - t0) / durationMs);
+          const ease = 1 - Math.pow(1 - p, 2);
+          try { media.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * ease)); } catch {}
+          if (p < 1) fadeRaf = requestAnimationFrame(tick);
+        }
+        fadeRaf = requestAnimationFrame(tick);
+      }
+
+      function playMusicNow(withFade) {
         const media = $("bgMusicMedia");
         if (!media) return;
         userPausedMusic = false;
         try {
           media.muted = false;
-          media.volume = CONFIG.music.defaultVolume;
+          if (withFade) {
+            media.volume = 0.01;
+          } else {
+            media.volume = CONFIG.music.targetVolume;
+          }
           const p = media.play();
           if (p && typeof p.then === "function") {
-            p.then(updateMusicUI).catch(updateMusicUI);
+            p.then(() => {
+              updateMusicUI();
+              if (withFade) fadeVolumeTo(media, CONFIG.music.targetVolume, CONFIG.music.fadeMs);
+            }).catch(updateMusicUI);
           } else {
             updateMusicUI();
+            if (withFade) fadeVolumeTo(media, CONFIG.music.targetVolume, CONFIG.music.fadeMs);
           }
         } catch {
           updateMusicUI();
@@ -1359,13 +1147,128 @@
       function pauseMusicNow() {
         const media = $("bgMusicMedia");
         userPausedMusic = true;
+        if (fadeRaf) cancelAnimationFrame(fadeRaf);
         if (media) media.pause();
         updateMusicUI();
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
-        buildVelvetTile();
+      /* =====================================================================
+         TEXTURE LOADER WITH PROCEDURAL FALLBACKS (INLINE DATA URLS FOR SVG RASTER)
+         ===================================================================== */
+      function buildProceduralVelvet(quilted) {
+        const size = quilted ? 112 : 128;
+        const c = document.createElement("canvas");
+        c.width = size; c.height = size;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = quilted ? "#470c1c" : "#3e0a18";
+        ctx.fillRect(0, 0, size, size);
 
+        if (quilted) {
+          const centers = [[size / 2, size / 2], [0, 0], [size, 0], [0, size], [size, size]];
+          for (const [cx0, cy0] of centers) {
+            const g = ctx.createRadialGradient(cx0 - 6, cy0 - 7, 2, cx0, cy0, size * 0.45);
+            g.addColorStop(0, "rgba(135, 34, 58, 0.36)");
+            g.addColorStop(0.55, "rgba(72, 13, 28, 0.1)");
+            g.addColorStop(1, "rgba(18, 2, 7, 0.42)");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, size, size);
+          }
+        }
+
+        const imgData = ctx.getImageData(0, 0, size, size);
+        const d = imgData.data;
+        let seed = quilted ? 4242 : 7711;
+        const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+        for (let i = 0; i < d.length; i += 4) {
+          const n = (rand() - 0.5) * 16;
+          d[i] = Math.max(14, Math.min(120, d[i] + n * 1.1));
+          d[i + 1] = Math.max(2, Math.min(36, d[i + 1] + n * 0.32));
+          d[i + 2] = Math.max(6, Math.min(50, d[i + 2] + n * 0.46));
+        }
+        ctx.putImageData(imgData, 0, 0);
+
+        if (quilted) {
+          const drawGrid = (ox, oy, color, width, dash) => {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            if (dash) ctx.setLineDash(dash);
+            ctx.beginPath();
+            ctx.moveTo(0 + ox, size / 2 + oy);
+            ctx.lineTo(size / 2 + ox, 0 + oy);
+            ctx.lineTo(size + ox, size / 2 + oy);
+            ctx.lineTo(size / 2 + ox, size + oy);
+            ctx.closePath();
+            ctx.stroke();
+            ctx.restore();
+          };
+          drawGrid(0, 0, "rgba(14, 1, 5, 0.68)", 2.2);
+          drawGrid(0.7, 0.7, "rgba(218, 170, 106, 0.42)", 1.0, [4, 4]);
+        }
+        return c.toDataURL("image/jpeg", 0.88);
+      }
+
+      function buildProceduralSatinCanvas() {
+        const c = document.createElement("canvas");
+        c.width = 1024; c.height = 256;
+        const ctx = c.getContext("2d");
+        const g = ctx.createLinearGradient(0, 0, 0, 256);
+        g.addColorStop(0, "#c8b28e");
+        g.addColorStop(0.05, "#e6d6bc");
+        g.addColorStop(0.5, "#dcc7a4");
+        g.addColorStop(0.95, "#e6d6bc");
+        g.addColorStop(1, "#bfa680");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 1024, 256);
+
+        ctx.strokeStyle = "rgba(255, 250, 238, 0.14)";
+        ctx.lineWidth = 1.5;
+        for (let x = -256; x < 1280; x += 6) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x + 256, 256);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "rgba(90, 68, 42, 0.18)";
+        ctx.fillRect(0, 10, 1024, 3);
+        ctx.fillRect(0, 243, 1024, 3);
+        return c;
+      }
+
+      function loadImageAsDataURL(src, fallbackFn) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            try {
+              const c = document.createElement("canvas");
+              c.width = img.naturalWidth;
+              c.height = img.naturalHeight;
+              c.getContext("2d").drawImage(img, 0, 0);
+              resolve(c.toDataURL("image/jpeg", 0.9));
+            } catch {
+              resolve(fallbackFn());
+            }
+          };
+          img.onerror = () => resolve(fallbackFn());
+          img.src = src;
+        });
+      }
+
+      function loadSatinSource(src) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            if (img.naturalWidth > 0) resolve(img);
+            else resolve(buildProceduralSatinCanvas());
+          };
+          img.onerror = () => resolve(buildProceduralSatinCanvas());
+          img.src = src;
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
         const media = $("bgMusicMedia");
         if (media) {
           media.addEventListener("play", updateMusicUI);
@@ -1374,6 +1277,7 @@
         }
         updateMusicUI();
 
+        /* Guest personalization via ?family= or ?guest= */
         const params = new URLSearchParams(window.location.search);
         const famParam = (params.get("family") || params.get("guest") || "").trim();
         if (famParam) {
@@ -1387,6 +1291,7 @@
           }
         }
 
+        /* Scroll reveal observer */
         const revealObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
@@ -1432,6 +1337,8 @@
           }, { passive: true });
         }
 
+        let isOpened = false;
+
         function renderProgramme() {
           const progEl = $("programme-list");
           if (progEl) {
@@ -1447,6 +1354,7 @@
             if (isOpened) observeScrollReveals();
           }
         }
+        renderProgramme();
 
         function applyLanguage(lang) {
           currentLang = lang;
@@ -1468,130 +1376,598 @@
         }
 
         if ($("lang-toggle")) $("lang-toggle").addEventListener("click", () => applyLanguage(currentLang === "en" ? "ur" : "en"));
-        if ($("gate-lang-btn")) $("gate-lang-btn").addEventListener("click", () => applyLanguage(currentLang === "en" ? "ur" : "en"));
+        if ($("gate-lang-btn")) {
+          $("gate-lang-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            applyLanguage(currentLang === "en" ? "ur" : "en");
+          });
+        }
 
-        const gatefold = $("gatefold");
-        const bowBacklight = $("bow-backlight");
-        const bowHandle = $("bow-handle");
-        const ribbonLeft = document.querySelector(".ribbon-band-left");
-        const ribbonRight = document.querySelector(".ribbon-band-right");
-        const dragBar = $("drag-progress-bar");
+        if ($("music-toggle-btn")) {
+          $("music-toggle-btn").addEventListener("click", () => {
+            if (media && !media.paused && !media.ended) pauseMusicNow();
+            else playMusicNow(false);
+          });
+        }
+
+        /* ===================================================================
+           MUGHAL DOORS SVG + CANVAS RASTERIZATION (60 FPS ON MOBILE)
+           =================================================================== */
+        let plainDataUrl = buildProceduralVelvet(false);
+        let quiltDataUrl = buildProceduralVelvet(true);
+
+        function makeDoorDefs() {
+          return `
+<defs>
+  <linearGradient id="gold" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8a6630"/><stop offset=".22" stop-color="#e8cd8d"/><stop offset=".34" stop-color="#fff2cc"/>
+    <stop offset=".5" stop-color="#c9a257"/><stop offset=".68" stop-color="#8f6b34"/><stop offset=".84" stop-color="#e3c27f"/><stop offset="1" stop-color="#9c7639"/>
+  </linearGradient>
+  <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f6e3b0"/><stop offset=".45" stop-color="#c79e55"/><stop offset=".55" stop-color="#9b7537"/><stop offset="1" stop-color="#e5c785"/>
+  </linearGradient>
+  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8f6b34"/><stop offset=".35" stop-color="#f4e0ab"/><stop offset=".5" stop-color="#fff4d6"/><stop offset=".7" stop-color="#c49b52"/><stop offset="1" stop-color="#7d5a28"/>
+  </linearGradient>
+  <pattern id="plain" patternUnits="userSpaceOnUse" width="256" height="256"><image href="${plainDataUrl}" width="256" height="256"/></pattern>
+  <pattern id="quilt" patternUnits="userSpaceOnUse" width="224" height="224"><image href="${quiltDataUrl}" width="224" height="224"/></pattern>
+  <filter id="inset" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="lift" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.2" stdDeviation=".8" flood-color="#120106" flood-opacity=".85"/></filter>
+  <symbol id="corner" viewBox="0 0 70 70" overflow="visible">
+    <g fill="none" stroke="url(#gold)" stroke-width="1.25" stroke-linecap="round">
+      <path d="M3 50 C3 24 24 3 50 3"/>
+      <path d="M50 3 C61 3 67 10 62 16 C59 20 52 18 53 12"/>
+      <path d="M3 50 C3 61 10 67 16 62 C20 59 18 52 12 53"/>
+      <path d="M14 14 C22 22 31 24 42 20 C47 18 50 14 48 10"/>
+      <path d="M14 14 C22 22 24 31 20 42 C18 47 14 50 10 48"/>
+      <path d="M24 24 C30 30 36 34 44 33"/><path d="M24 24 C30 30 34 36 33 44"/>
+    </g>
+    <path d="M5 5 C14 3 21 9 19 19 C9 21 3 14 5 5Z" fill="url(#gold)"/>
+    <path d="M8 8 L17 17" stroke="#5a3a14" stroke-width=".7" opacity=".6"/>
+    <g fill="url(#gold)"><circle cx="31" cy="31" r="2.2"/><circle cx="36" cy="9" r="1.3"/><circle cx="9" cy="36" r="1.3"/><circle cx="45" cy="33" r="1.4"/><circle cx="33" cy="45" r="1.4"/></g>
+  </symbol>
+  <symbol id="ros" viewBox="-8 -8 16 16" overflow="visible">
+    <g fill="url(#gold)"><ellipse cx="0" cy="-4" rx="2" ry="3.4"/><ellipse cx="0" cy="4" rx="2" ry="3.4"/><ellipse cx="-4" cy="0" rx="3.4" ry="2"/><ellipse cx="4" cy="0" rx="3.4" ry="2"/></g>
+    <circle r="1.9" fill="#6e1a2c" stroke="url(#gold)" stroke-width=".8"/>
+  </symbol>
+  <symbol id="finial" viewBox="-12 -34 24 40" overflow="visible">
+    <path d="M0 -32 C1.5 -27 3 -25 3 -23" stroke="url(#gold)" stroke-width="1" fill="none"/>
+    <path d="M0 -24 C5 -18 9 -14 9 -9 C9 -4 5 -2 0 -2 C-5 -2 -9 -4 -9 -9 C-9 -14 -5 -18 0 -24Z" fill="url(#gold)" filter="url(#lift)"/>
+    <path d="M-5 -9 C-3 -14 0 -17 0 -17" stroke="#fff4d0" stroke-width=".9" fill="none" opacity=".7"/>
+    <rect x="-6" y="0" width="12" height="2" rx="1" fill="url(#gold)"/>
+    <circle cx="0" cy="-33" r="1.6" fill="url(#gold)"/>
+  </symbol>
+  <symbol id="loz" viewBox="-30 -30 60 60" overflow="visible">
+    <path d="M0 -26 L16 0 L0 26 L-16 0Z" fill="none" stroke="url(#gold)" stroke-width="1.3"/>
+    <path d="M0 -17 L10 0 L0 17 L-10 0Z" fill="none" stroke="url(#gold)" stroke-width=".8"/>
+    <use href="#ros" x="-7" y="-7" width="14" height="14"/>
+    <g fill="url(#gold)"><circle cx="0" cy="-30" r="1.5"/><circle cx="0" cy="30" r="1.5"/><circle cx="-20" cy="0" r="1.3"/><circle cx="20" cy="0" r="1.3"/></g>
+  </symbol>
+  <symbol id="crest" viewBox="-30 -24 60 30" overflow="visible">
+    <g fill="none" stroke="url(#gold)" stroke-width="1">
+      <path d="M0 4 C-4 -6 -3 -14 0 -20 C3 -14 4 -6 0 4Z" fill="url(#gold)" fill-opacity=".35"/>
+      <path d="M0 4 C-9 -2 -14 -9 -15 -15 C-8 -12 -3 -6 0 4Z"/><path d="M0 4 C9 -2 14 -9 15 -15 C8 -12 3 -6 0 4Z"/>
+      <path d="M0 4 C-14 2 -22 -3 -26 -8"/><path d="M0 4 C14 2 22 -3 26 -8"/>
+    </g>
+    <circle cx="0" cy="6" r="1.8" fill="url(#gold)"/>
+  </symbol>
+</defs>`;
+        }
+
+        function buildDoorSvgMarkup(W, H, mirror) {
+          const phone = W < 340;
+          const m1 = phone ? 9 : 14;
+          const bw = phone ? 16 : 26;
+          const m2 = m1 + bw + 8;
+          const seam = phone ? 5 : 8;
+          const ribbonY = H * 0.46;
+          const bowW = Math.min(window.innerWidth * 0.74, window.innerHeight * 0.5, 480);
+          const bandH = bowW * 0.2044;
+          const gap = Math.max(16, bandH * 0.5 + 14);
+          const fx1 = W - seam - (m2 - m1) - 2;
+          const x0 = m2 + (phone ? 9 : 16), x1 = fx1 - (phone ? 9 : 16);
+          const yTop = m2 + (phone ? 10 : 18), yUpB = ribbonY - gap, yLowT = ribbonY + gap, yBot = H - m2 - (phone ? 10 : 18);
+          const rail = [ribbonY - gap + 6, ribbonY + gap - 6];
+          let g = "";
+
+          g += `<rect width="${W}" height="${H}" fill="url(#plain)"/>`;
+          g += `<rect width="${W}" height="${H}" fill="url(#light)"/>`;
+
+          const R = (x, y, w, h, sw, op = 1, rx = 0) =>
+            `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="none" stroke="url(#goldV)" stroke-width="${sw}" opacity="${op}"/>`;
+          g += `<g filter="url(#lift)">${R(m1, m1, W - m1 - seam + 2, H - 2 * m1, phone ? 2 : 2.6)}${R(m1 + 5, m1 + 5, W - m1 - seam - 8, H - 2 * m1 - 10, 0.8, 0.8)}</g>`;
+          g += `<rect x="${W - 4}" y="0" width="4" height="${H}" fill="url(#goldH)"/>`;
+          g += `<rect x="${W - 5}" y="0" width="1" height="${H}" fill="#1a0207" opacity=".8"/>`;
+
+          const ros = (x, y, s) => `<use href="#ros" x="${(x - s / 2).toFixed(1)}" y="${(y - s / 2).toFixed(1)}" width="${s}" height="${s}"/>`;
+          const rs = phone ? 9 : 13, stepH = phone ? 30 : 44;
+          const bx0 = (m1 + 5 + m2) / 2, bx1 = (fx1 + W - seam - 3) / 2, by0 = bx0, by1 = H - bx0;
+          const nx = Math.max(2, Math.round((bx1 - bx0) / stepH));
+          const ny = Math.max(2, Math.round((by1 - by0) / stepH));
+          let studs = "";
+          for (let i = 0; i <= nx; i++) {
+            const x = bx0 + (bx1 - bx0) * i / nx;
+            studs += ros(x, by0, rs) + ros(x, by1, rs);
+          }
+          for (let j = 1; j < ny; j++) {
+            const y = by0 + (by1 - by0) * j / ny;
+            if (Math.abs(y - ribbonY) < bandH * 0.7) continue;
+            studs += ros(bx0, y, rs) + ros(bx1, y, rs);
+          }
+          g += `<g filter="url(#lift)">${studs}</g>`;
+
+          g += `<g filter="url(#lift)">${R(m2, m2, fx1 - m2, H - 2 * m2, 1.2, 0.9)}</g>`;
+          const cs = phone ? 40 : 66;
+          const corner = (x, y, sx, sy) => `<use href="#corner" width="${cs}" height="${cs}" transform="translate(${x} ${y}) scale(${sx} ${sy})"/>`;
+          g += `<g filter="url(#lift)">${corner(m2 + 3, m2 + 3, 1, 1)}${corner(fx1 - 3, m2 + 3, -1, 1)}${corner(m2 + 3, H - m2 - 3, 1, -1)}${corner(fx1 - 3, H - m2 - 3, -1, -1)}</g>`;
+
+          const upH = yUpB - yTop;
+          const cols = Math.max(1, Math.min(3, Math.round((x1 - x0) / Math.max(170, upH * 1.05))));
+          const cgap = phone ? 10 : 18;
+          const colW = (x1 - x0 - cgap * (cols - 1)) / cols;
+
+          function panel(d, id) {
+            return `<clipPath id="c-${id}"><path d="${d}"/></clipPath>
+              <path d="${d}" fill="url(#quilt)"/>
+              <g clip-path="url(#c-${id})"><path d="${d}" fill="none" stroke="#0b0004" stroke-width="22" opacity=".7" filter="url(#inset)"/></g>
+              <g filter="url(#lift)"><path d="${d}" fill="none" stroke="url(#gold)" stroke-width="${phone ? 4.2 : 5.4}"/>
+              <path d="${d}" fill="none" stroke="#4d0f20" stroke-width="${phone ? 1.8 : 2.4}"/></g>`;
+          }
+
+          for (let k = 0; k < cols; k++) {
+            const ax0 = x0 + k * (colW + cgap), ax1 = ax0 + colW, aw = colW, axm = (ax0 + ax1) / 2;
+            const aTop = yTop + (phone ? 26 : 38);
+            const archH = Math.min(aw * 0.55, (yUpB - aTop) * 0.48);
+            const ys = aTop + archH;
+            const arch = `M${ax0} ${yUpB} L${ax0} ${ys} C${ax0} ${ys - archH * 0.55} ${axm - aw * 0.26} ${aTop + archH * 0.5} ${axm} ${aTop}
+                          C${axm + aw * 0.26} ${aTop + archH * 0.5} ${ax1} ${ys - archH * 0.55} ${ax1} ${ys} L${ax1} ${yUpB} Z`;
+            g += panel(arch, "up" + k);
+            const fs = phone ? 0.8 : 1;
+            g += `<use href="#finial" x="${axm - 12 * fs}" y="${aTop - 36 * fs}" width="${24 * fs}" height="${40 * fs}"/>`;
+            const cw = Math.min(60, aw * 0.4);
+            g += `<use href="#crest" x="${axm - cw / 2}" y="${aTop + archH * 0.28}" width="${cw}" height="${cw / 2}"/>`;
+
+            const r = phone ? 10 : 16, ly0 = yLowT + (phone ? 12 : 18), ly1 = yBot;
+            const low = `M${ax0 + r} ${ly0} L${ax1 - r} ${ly0} A${r} ${r} 0 0 0 ${ax1} ${ly0 + r} L${ax1} ${ly1 - r} A${r} ${r} 0 0 0 ${ax1 - r} ${ly1}
+                         L${ax0 + r} ${ly1} A${r} ${r} 0 0 0 ${ax0} ${ly1 - r} L${ax0} ${ly0 + r} A${r} ${r} 0 0 0 ${ax0 + r} ${ly0} Z`;
+            g += panel(low, "low" + k);
+            const lz = Math.min(phone ? 44 : 64, (ly1 - ly0) * 0.45, aw * 0.45);
+            g += `<g filter="url(#lift)"><use href="#loz" x="${axm - lz / 2}" y="${(ly0 + ly1) / 2 - lz / 2}" width="${lz}" height="${lz}"/></g>`;
+          }
+
+          for (const ry of rail) {
+            g += `<g filter="url(#lift)"><line x1="${x0 - 4}" x2="${x1 + 4}" y1="${ry - 3}" y2="${ry - 3}" stroke="url(#goldH)" stroke-width="1"/>
+                  <line x1="${x0 - 4}" x2="${x1 + 4}" y1="${ry + 3}" y2="${ry + 3}" stroke="url(#goldH)" stroke-width="1"/></g>`;
+            let beads = "";
+            for (let x = x0 + 6; x < x1 - 4; x += phone ? 10 : 12) beads += `<circle cx="${x}" cy="${ry}" r="1.1"/>`;
+            g += `<g fill="url(#gold)" opacity=".85">${beads}</g>`;
+          }
+
+          const hx = W - seam - (phone ? 13 : 20), hh = Math.min(H * 0.16, 140);
+          g += `<g filter="url(#lift)">
+                  <rect x="${hx - 5}" y="${ribbonY - hh / 2 - 14}" width="10" height="14" rx="3" fill="url(#goldV)"/>
+                  <rect x="${hx - 5}" y="${ribbonY + hh / 2}" width="10" height="14" rx="3" fill="url(#goldV)"/>
+                  <rect x="${hx - 2.6}" y="${ribbonY - hh / 2 - 6}" width="5.2" height="${hh + 12}" rx="2.6" fill="url(#goldH)"/>
+                  <circle cx="${hx}" cy="${ribbonY - hh / 2 - 18}" r="2.2" fill="url(#gold)"/><circle cx="${hx}" cy="${ribbonY + hh / 2 + 18}" r="2.2" fill="url(#gold)"/></g>`;
+
+          g += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
+
+          const pre = mirror ? "r-" : "l-";
+          const inner = (makeDoorDefs().replace("</defs>", `
+            <linearGradient id="light" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffb0a0" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+            <radialGradient id="vig" cx="${W}" cy="${H * 0.46}" r="${Math.max(W * 1.25, H * 0.8)}" gradientUnits="userSpaceOnUse">
+              <stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05000a" stop-opacity=".55"/></radialGradient>
+          </defs>`) + `<g ${mirror ? `transform="translate(${W} 0) scale(-1 1)"` : ""}>${g}</g>`)
+            .replace(/id="([^"]+)"/g, `id="${pre}$1"`).replace(/url\(#/g, `url(#${pre}`).replace(/href="#/g, `href="#${pre}`);
+
+          return inner;
+        }
+
+        function drawAndRasterizeDoor(svgEl, canvasEl, boxEl, W, H, mirror) {
+          const inner = buildDoorSvgMarkup(W, H, mirror);
+          svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+          svgEl.innerHTML = inner;
+
+          /* Rasterize once into a crisp 2D canvas so 3D rotateY runs at locked 60fps on iOS/mobile */
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
+          const blob = new Blob([fullSvg], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              canvasEl.width = Math.round(W * dpr);
+              canvasEl.height = Math.round(H * dpr);
+              const ctx = canvasEl.getContext("2d");
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              ctx.clearRect(0, 0, W, H);
+              ctx.drawImage(img, 0, 0, W, H);
+              boxEl.classList.add("is-rasterized");
+            } catch {}
+            URL.revokeObjectURL(url);
+          };
+          img.onerror = () => {
+            boxEl.classList.remove("is-rasterized");
+            URL.revokeObjectURL(url);
+          };
+          img.src = url;
+        }
+
+        function drawAllDoors() {
+          const dW = Math.ceil(window.innerWidth / 2);
+          const dH = window.innerHeight;
+          drawAndRasterizeDoor($("doorL"), $("doorCanvasL"), $("doorBoxL"), dW, dH, false);
+          drawAndRasterizeDoor($("doorR"), $("doorCanvasR"), $("doorBoxR"), dW, dH, true);
+        }
+
+        /* ===================================================================
+           3D WEBGL SATIN RIBBON + BLUR-FREE HALF-RES SHADOW
+           =================================================================== */
+        const cv = $("silk");
+        const cs = $("silkShadow");
+        const sctx = cs.getContext("2d");
+        const intro = $("intro");
+        const grab = $("grab");
         const skipIntroBtn = $("skip-intro-btn");
-        const daylightVeil = $("daylight-veil");
 
-        let isUntying = false;
-        let isOpened = false;
-        let isDragging = false;
-        let dragStartY = 0;
-        let dragProgress = 0;
-        const DRAG_THRESHOLD = 68;
+        let W, H, DPR, SDPR, cx, ry, BW, w, seg;
+        function layoutRibbon() {
+          W = window.innerWidth;
+          H = window.innerHeight;
+          DPR = Math.min(2, window.devicePixelRatio || 1);
+          SDPR = 0.5; /* Half-resolution shadow canvas: zero CSS blur overhead */
+          cx = W / 2;
+          ry = H * 0.46;
+          BW = Math.min(W * 0.74, H * 0.5, 480);
+          w = BW * 0.2044;
+          seg = Math.max(6, Math.min(9, W / 120));
+          cv.width = Math.round(W * DPR);
+          cv.height = Math.round(H * DPR);
+          cs.width = Math.max(1, Math.round(W * SDPR));
+          cs.height = Math.max(1, Math.round(H * SDPR));
+        }
 
-        renderProgramme();
+        let gl = null, prog, buf, loc = {};
+        function initGL(satinSource) {
+          gl = cv.getContext("webgl", { antialias: true, premultipliedAlpha: true, alpha: true, depth: true });
+          if (!gl) return false;
+          const vs = `attribute vec3 aPos; attribute vec2 aUV; attribute vec3 aN; attribute float aAO; attribute float aEnd;
+            uniform vec2 uRes; varying vec2 vUV; varying vec3 vN; varying float vAO; varying float vEnd;
+            void main() { vUV = aUV; vN = aN; vAO = aAO; vEnd = aEnd;
+              vec2 c = aPos.xy / uRes * 2.0 - 1.0; gl_Position = vec4(c.x, -c.y, -aPos.z / 4000.0, 1.0); }`;
+          const fs = `precision mediump float;
+            uniform sampler2D uTex; uniform float uNotch;
+            varying vec2 vUV; varying vec3 vN; varying float vAO; varying float vEnd;
+            void main() {
+              float across = abs(vUV.y * 2.0 - 1.0);
+              if (uNotch > 0.0 && vEnd < uNotch * (1.0 - across)) discard;
+              vec4 t = texture2D(uTex, vUV);
+              if (t.a < 0.5) discard;
+              vec3 N = normalize(vN);
+              bool back = N.z < 0.0; if (back) N = -N;
+              vec3 L = normalize(vec3(-0.35, -0.75, 0.55));
+              vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));
+              float diff = max(dot(N, L), 0.0);
+              float nh = max(dot(N, H), 0.0);
+              float spec = pow(nh, 70.0) * 0.38 + pow(nh, 9.0) * 0.06;
+              float wrap = max((dot(N, L) + 0.35) / 1.35, 0.0);
+              float lum = (0.5 + 0.9 * mix(diff, wrap, 0.5)) * vAO;
+              lum *= 1.0 - 0.13 * pow(across, 6.0);
+              if (back) lum *= 0.84;
+              vec3 shade = mix(vec3(0.93, 0.86, 0.78), vec3(1.0), clamp(lum, 0.0, 1.0));
+              vec3 col = t.rgb * lum * shade + vec3(1.0, 0.95, 0.84) * spec * vAO;
+              gl_FragColor = vec4(col, 1.0);
+            }`;
+          const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+          prog = gl.createProgram();
+          gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+          gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { gl = null; return false; }
+          gl.useProgram(prog);
+          for (const n of ["aPos", "aUV", "aN", "aAO", "aEnd"]) loc[n] = gl.getAttribLocation(prog, n);
+          for (const n of ["uRes", "uTex", "uNotch"]) loc[n] = gl.getUniformLocation(prog, n);
+          buf = gl.createBuffer();
 
-        function resetDragStyles() {
-          if (bowHandle) {
-            bowHandle.style.transition = "";
-            bowHandle.style.transform = "";
-          }
-          if (ribbonLeft) {
-            ribbonLeft.style.transition = "";
-            ribbonLeft.style.transform = "";
-          }
-          if (ribbonRight) {
-            ribbonRight.style.transition = "";
-            ribbonRight.style.transform = "";
+          const texCanvas = document.createElement("canvas");
+          texCanvas.width = 1024; texCanvas.height = 256;
+          texCanvas.getContext("2d").drawImage(satinSource, 0, 0, 1024, 256);
+
+          const tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texCanvas);
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.enable(gl.DEPTH_TEST);
+          gl.depthFunc(gl.LEQUAL);
+          return true;
+        }
+
+        const FOCAL = 1500;
+        const proj = (x, y, z) => { const k = FOCAL / (FOCAL - z); return [cx + (x - cx) * k, ry + (y - ry) * k]; };
+        const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+        function renderRibbon(pieces) {
+          gl.viewport(0, 0, cv.width, cv.height);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clearDepth(1);
+          gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+          gl.uniform2f(loc.uRes, W, H);
+
+          sctx.setTransform(SDPR, 0, 0, SDPR, 0, 0);
+          sctx.clearRect(0, 0, W, H);
+
+          const tileW = w * 600 / 197;
+          for (const pc of pieces) {
+            const P = pc.P, N = P.length;
+            if (N < 2) continue;
+            const data = new Float32Array(N * 2 * 11);
+            const A = [], B = [];
+            let total = 0;
+            for (let i = 1; i < N; i++) total += Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y, P[i].z - P[i - 1].z);
+            let along = 0;
+            for (let i = 0; i < N; i++) {
+              const p = P[i], a = P[Math.max(0, i - 1)], b = P[Math.min(N - 1, i + 1)];
+              if (i) along += Math.hypot(p.x - P[i - 1].x, p.y - P[i - 1].y, p.z - P[i - 1].z);
+              let tx = b.x - a.x, ty = b.y - a.y, tz = b.z - a.z;
+              const tl = Math.hypot(tx, ty, tz) || 1;
+              tx /= tl; ty /= tl; tz /= tl;
+              let bx = p.bx, by = p.by, bz = p.bz;
+              const d = bx * tx + by * ty + bz * tz;
+              bx -= d * tx; by -= d * ty; bz -= d * tz;
+              const bl = Math.hypot(bx, by, bz) || 1;
+              bx /= bl; by /= bl; bz /= bl;
+              const nx = ty * bz - tz * by, ny = tz * bx - tx * bz, nz = tx * by - ty * bx;
+              const hw = pc.w * p.ws / 2;
+              const q0 = proj(p.x - bx * hw, p.y - by * hw, p.z - bz * hw);
+              const q1 = proj(p.x + bx * hw, p.y + by * hw, p.z + bz * hw);
+              const z0 = p.z - bz * hw, z1 = p.z + bz * hw, u = p.u / tileW, end = total - along;
+              data.set([
+                q0[0], q0[1], z0, u, 0, nx, ny, nz, p.ao, end, 0,
+                q1[0], q1[1], z1, u, 1, nx, ny, nz, p.ao, end, 0
+              ], i * 22);
+              const so = 6 + Math.max(0, p.z) * 0.1;
+              A.push([q0[0] + so * 0.6, q0[1] + so]);
+              B.push([q1[0] + so * 0.6, q1[1] + so]);
+            }
+            sctx.beginPath();
+            A.forEach(([x, y], i) => i ? sctx.lineTo(x, y) : sctx.moveTo(x, y));
+            for (let i = B.length - 1; i >= 0; i--) sctx.lineTo(B[i][0], B[i][1]);
+            sctx.closePath();
+            sctx.fillStyle = "rgba(8, 0, 3, 0.72)";
+            sctx.fill();
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+            const S = 44;
+            gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, S, 0);
+            gl.enableVertexAttribArray(loc.aUV);  gl.vertexAttribPointer(loc.aUV, 2, gl.FLOAT, false, S, 12);
+            gl.enableVertexAttribArray(loc.aN);   gl.vertexAttribPointer(loc.aN, 3, gl.FLOAT, false, S, 20);
+            gl.enableVertexAttribArray(loc.aAO);  gl.vertexAttribPointer(loc.aAO, 1, gl.FLOAT, false, S, 32);
+            gl.enableVertexAttribArray(loc.aEnd); gl.vertexAttribPointer(loc.aEnd, 1, gl.FLOAT, false, S, 36);
+            gl.uniform1f(loc.uNotch, pc.notch ? pc.w * 0.42 : 0);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, N * 2);
           }
         }
 
-        function applyDragTension(p) {
-          if (dragBar) dragBar.style.width = `${Math.round(p * 100)}%`;
-          if (bowBacklight) {
-            bowBacklight.style.opacity = String(0.82 + p * 0.18);
-            bowBacklight.style.transform = `translate3d(-50%, -50%, 0) scale(${(1 + p * 0.42).toFixed(3)})`;
+        function bowPieces(k, pull, side, t) {
+          const out = [];
+          for (const s of [-1, 1]) {
+            const x0 = s < 0 ? -40 : cx, x1 = s < 0 ? cx + 2 : W + 40;
+            const n = Math.ceil((x1 - x0) / seg), P = [];
+            for (let i = 0; i <= n; i++) {
+              const x = x0 + (x1 - x0) * i / n;
+              P.push({ x, y: ry, z: 0, bx: 0, by: 1, bz: 0, ws: 1, u: x, ao: 1 - 0.3 * Math.exp(-Math.abs(x - cx) / (BW * 0.2)) * (1 - k) });
+            }
+            out.push({ P, w, kind: "band", side: s });
           }
-          if (p > 0) {
-            if (bowHandle) {
-              bowHandle.classList.remove("is-idle");
-              bowHandle.style.transition = "none";
-              bowHandle.style.transform = `translate3d(-50%, calc(-44% + ${(p * 28).toFixed(1)}px), 0) scale3d(${(1 - p * 0.06).toFixed(3)}, ${(1 + p * 0.06).toFixed(3)}, 1)`;
+          const kk = k * k * (1.4 - 0.4 * k);
+          const breathe = 1 + 0.01 * Math.sin(t * 1.25);
+          const Lx = BW * 0.45 * (1 - kk) * breathe, Rz = BW * 0.1 * (1 - 0.6 * kk);
+          if (Lx > 3) {
+            for (const s of [-1, 1]) {
+              const n = 54, P = [], per = Math.PI * Lx * 0.62;
+              const lift = s < 0 ? 0.2 : 0.15;
+              for (let i = 0; i <= n; i++) {
+                const a = 0.1 + (Math.PI * 2 - 0.2) * i / n, e = (1 - Math.cos(a)) / 2, sa = Math.sin(a);
+                const x = cx + s * (w * 0.12 + Lx * Math.pow(e, 0.72));
+                const open = w * (0.28 + 0.34 * Math.pow(e, 0.7)) * (1 - 0.55 * kk);
+                const y = ry - lift * Lx * Math.pow(e, 1.2) - open * sa - w * 0.04;
+                const z = w * 0.5 + Rz * sa * (0.4 + 0.6 * e) + w * 0.25 * Math.sin(Math.PI * e) * (1 - kk);
+                const lean = -s * (0.22 + 0.1 * sa) * Math.sin(Math.PI * Math.min(e, 0.85) / 1.7);
+                const tip = 0.62 * sa * (0.35 + 0.65 * e);
+                const ws = 0.28 + 0.72 * smooth(0.0, 0.5, e);
+                const by = Math.cos(lean) * Math.cos(tip), bx = Math.sin(lean) * Math.cos(tip), bz = Math.sin(tip);
+                P.push({ x, y, z, bx, by, bz, ws, u: (a / (Math.PI * 2)) * per, ao: (1 - 0.45 * Math.exp(-e * 5.5)) * (sa < 0 ? 0.86 : 1) });
+              }
+              out.push({ P, w: w * 0.98, kind: "loop" });
             }
-            if (ribbonLeft) {
-              ribbonLeft.style.transition = "none";
-              ribbonLeft.style.transform = `translate3d(${(-p * 22).toFixed(1)}px, -50%, 0)`;
+          }
+          const ext = BW * 0.55 * kk;
+          for (const s of [-1, 1]) {
+            let ex = cx + s * (BW * 0.22 + ext * 0.22), ey = ry + BW * 0.43 + ext * 0.9;
+            if (s === side) { ex += pull.x; ey += pull.y; }
+            const sx = cx + s * w * 0.12, sy = ry + w * 0.2;
+            const c1x = cx + s * BW * 0.02, c1y = ry + BW * 0.2, c2x = ex - s * BW * 0.06, c2y = ey - BW * 0.2;
+            let len = 0, prev = null; const pts = [];
+            const n = Math.max(12, Math.round(Math.hypot(ex - sx, ey - sy) * 1.1 / seg));
+            for (let i = 0; i <= n; i++) {
+              const q = i / n, m = 1 - q;
+              const x = m * m * m * sx + 3 * m * m * q * c1x + 3 * m * q * q * c2x + q * q * q * ex;
+              const y = m * m * m * sy + 3 * m * m * q * c1y + 3 * m * q * q * c2y + q * q * q * ey;
+              if (prev) len += Math.hypot(x - prev[0], y - prev[1]);
+              prev = [x, y];
+              pts.push([x, y, q, len]);
             }
-            if (ribbonRight) {
-              ribbonRight.style.transition = "none";
-              ribbonRight.style.transform = `translate3d(${(p * 22).toFixed(1)}px, -50%, 0)`;
+            const P = pts.map(([x, y, q, l], i) => {
+              const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)];
+              let tx = b[0] - a[0], ty = b[1] - a[1];
+              const tl = Math.hypot(tx, ty) || 1;
+              tx /= tl; ty /= tl;
+              const roll = s * (0.45 * Math.sin(q * Math.PI) + 0.15);
+              return { x, y, z: w * 0.4 * (1 - q) + w * 0.03, bx: -ty * Math.cos(roll), by: tx * Math.cos(roll), bz: Math.sin(roll), ws: 0.96, u: l + 300 * (s + 1), ao: 1 - 0.38 * Math.exp(-q * 7) };
+            });
+            out.push({ P, w: w * 0.88, notch: true, kind: "tail", side: s });
+          }
+          const open = smooth(0.82, 1, k);
+          if (open < 0.98) {
+            const n = 16, P = [], rK = w * (0.5 + 0.12 * open), span = 0.82 * (1 - 0.6 * open);
+            for (let i = 0; i <= n; i++) {
+              const a = -span + 2 * span * i / n;
+              P.push({ x: cx + w * 0.02, y: ry + w * 0.03 + rK * Math.sin(a), z: w * 0.78 + rK * (Math.cos(a) - 1) * 0.8, bx: 1, by: 0, bz: 0, ws: (0.66 + 0.05 * Math.cos(a * 4)) * (1 - 0.4 * open), u: 40 + i * 6, ao: 0.96 - 0.1 * Math.abs(a) });
             }
-          } else {
-            if (bowHandle) bowHandle.classList.add("is-idle");
-            resetDragStyles();
+            out.push({ P, w, kind: "knot" });
+          }
+          return out;
+        }
+
+        let chains = [], tSim = 0;
+        function resample(P, spacing) {
+          const out = [P[0]]; let acc = 0;
+          for (let i = 1; i < P.length; i++) {
+            const a = P[i - 1], b = P[i];
+            const d = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
+            let t0 = 0;
+            while (acc + d * (1 - t0) >= spacing) {
+              const need = spacing - acc, t = t0 + need / d;
+              out.push({
+                x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t,
+                bx: a.bx + (b.bx - a.bx) * t, by: a.by + (b.by - a.by) * t, bz: a.bz + (b.bz - a.bz) * t,
+                u: a.u + (b.u - a.u) * t
+              });
+              t0 = t; acc = 0;
+            }
+            acc += d * (1 - t0);
+          }
+          const last = P[P.length - 1];
+          if (acc > spacing * 0.3) out.push(Object.assign({}, last));
+          return out;
+        }
+
+        function toChain(pc) {
+          const R = resample(pc.P, seg);
+          const N = R.length;
+          const P = R.map((p) => ({ x: p.x, y: p.y, z: p.z, px: p.x, py: p.y, pz: p.z, u: p.u, pin: false }));
+          const L = [];
+          for (let i = 0; i < N - 1; i++) L.push(Math.hypot(P[i + 1].x - P[i].x, P[i + 1].y - P[i].y));
+          const th0 = R.map((p, i) => {
+            const a = R[Math.max(0, i - 1)], b = R[Math.min(N - 1, i + 1)];
+            let tx = b.x - a.x, ty = b.y - a.y;
+            const tl = Math.hypot(tx, ty) || 1;
+            tx /= tl; ty /= tl;
+            return Math.atan2(p.bz, p.bx * -ty + p.by * tx);
+          });
+          return { P, L, th0, w: pc.w, notch: !!pc.notch, kind: pc.kind, side: pc.side, phase: Math.random() * 6.28, amp: 0 };
+        }
+
+        function twistAt(c, i) {
+          const s = i * seg;
+          return c.th0[i] + c.amp * (Math.sin(s * 0.019 - tSim * 2.4 + c.phase) * 0.8 + Math.sin(s * 0.0064 + tSim * 0.9 + c.phase * 2) * 0.55);
+        }
+
+        function satisfy(a, b, rest, k) {
+          const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-6, diff = (d - rest) / d * k;
+          const wa = a.pin ? 0 : (b.pin ? 1 : 0.5), wb = b.pin ? 0 : (a.pin ? 1 : 0.5);
+          a.x += dx * diff * wa; a.y += dy * diff * wa;
+          b.x -= dx * diff * wb; b.y -= dy * diff * wb;
+        }
+        function spread(a, b, min, k) {
+          const d = Math.hypot(b.x - a.x, b.y - a.y);
+          if (d < min) satisfy(a, b, min, k);
+        }
+
+        function stepSim(dt) {
+          const g = 1650 * Math.max(0.75, H / 820);
+          tSim += dt;
+          for (const c of chains) {
+            c.amp = Math.min(1.3, c.amp + dt * 1.1);
+            const P = c.P, N = P.length;
+            for (let i = 0; i < N; i++) {
+              const p = P[i];
+              if (p.pin) continue;
+              const a = P[Math.max(0, i - 1)], b = P[Math.min(N - 1, i + 1)];
+              let tx = b.x - a.x, ty = b.y - a.y;
+              const tl = Math.hypot(tx, ty) || 1;
+              tx /= tl; ty /= tl;
+              const nx = -ty, ny = tx;
+              let vx = (p.x - p.px) / dt, vy = (p.y - p.py) / dt;
+              const face = Math.abs(Math.cos(twistAt(c, i)));
+              const vn = vx * nx + vy * ny, vt = vx * tx + vy * ty;
+              const kn = 1.3 * face + 0.12, kt = 0.08;
+              vx -= (kn * vn * nx + kt * vt * tx) * dt;
+              vy -= (kn * vn * ny + kt * vt * ty) * dt;
+              vx += Math.sin(tSim * 1.7 + i * 0.3 + c.phase) * 26 * dt;
+              vy += g * dt;
+              p.px = p.x; p.py = p.y;
+              p.x += vx * dt; p.y += vy * dt;
+              p.z += (0 - p.z) * Math.min(1, dt * 2.5);
+            }
+            for (let it = 0; it < 10; it++) {
+              for (let i = 0; i < N - 1; i++) satisfy(P[i], P[i + 1], c.L[i], 1);
+              for (let i = 0; i < N - 2; i++) spread(P[i], P[i + 2], (c.L[i] + c.L[i + 1]) * 0.62, 0.5);
+            }
           }
         }
 
-        function triggerShimmerBurst() {
-          const canvas = document.createElement("canvas");
-          canvas.id = "burst-canvas";
-          document.body.appendChild(canvas);
-          const ctx = canvas.getContext("2d");
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          canvas.width = window.innerWidth * dpr;
-          canvas.height = window.innerHeight * dpr;
-          ctx.scale(dpr, dpr);
-
-          const count = isMobile ? 12 : 28;
-          const cx = window.innerWidth / 2;
-          const cy = window.innerHeight * 0.48;
-          const particles = Array.from({ length: count }, (_, i) => {
-            const angle = Math.random() * Math.PI * 2;
-            const speed = 1.4 + Math.random() * 3.1;
-            const isPetal = i < Math.floor(count * 0.32);
+        function chainPieces() {
+          return chains.map((c) => {
+            const P = c.P, N = P.length;
             return {
-              isPetal,
-              x: cx + (Math.random() - 0.5) * 56,
-              y: cy + (Math.random() - 0.5) * 28,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed - 1.1,
-              rot: Math.random() * Math.PI * 2,
-              vrot: (Math.random() - 0.5) * 0.09,
-              size: isPetal ? (4.8 + Math.random() * 3.5) : (1.4 + Math.random() * 1.8),
-              color: isPetal ? (i % 2 === 0 ? "#6B1122" : "#8E1B31") : (i % 2 === 0 ? "#FFF7E2" : "#E2C27D")
+              w: c.w,
+              notch: c.notch,
+              P: P.map((p, i) => {
+                const a = P[Math.max(0, i - 1)], b = P[Math.min(N - 1, i + 1)];
+                let tx = b.x - a.x, ty = b.y - a.y;
+                const tl = Math.hypot(tx, ty) || 1;
+                tx /= tl; ty /= tl;
+                const th = twistAt(c, i), ct = Math.cos(th), st = Math.sin(th);
+                return { x: p.x, y: p.y, z: p.z, bx: -ty * ct, by: tx * ct, bz: st, ws: 1, u: p.u, ao: 1 };
+              })
             };
           });
+        }
 
-          const start = performance.now();
-          const duration = 2000;
-          function step(now) {
-            const elapsed = now - start;
-            if (elapsed >= duration) { canvas.remove(); return; }
-            const progress = elapsed / duration;
-            const alpha = progress < 0.55 ? 1 : 1 - (progress - 0.55) / 0.45;
-            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-            for (const p of particles) {
-              p.x += p.vx;
-              p.y += p.vy;
-              p.vy += p.isPetal ? 0.032 : 0.022;
-              p.vx *= 0.988;
-              p.rot += p.vrot;
-              ctx.save();
-              ctx.globalAlpha = Math.max(0, alpha * 0.85);
-              ctx.translate(p.x, p.y);
-              ctx.rotate(p.rot);
-              ctx.fillStyle = p.color;
-              if (p.isPetal) {
-                ctx.beginPath();
-                ctx.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
-                ctx.fill();
-              } else {
-                ctx.beginPath();
-                ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-                ctx.fill();
-              }
-              ctx.restore();
-            }
-            requestAnimationFrame(step);
+        let state = "tied", k = 0, pull = { x: 0, y: 0 }, side = 1;
+        let last = performance.now(), t0 = performance.now();
+        let timers = [], anim = null;
+        const later = (f, ms) => timers.push(setTimeout(f, ms));
+        const PULL_PX = 128;
+
+        function clearRibbon() {
+          if (gl) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); }
+          sctx.setTransform(1, 0, 0, 1, 0, 0);
+          sctx.clearRect(0, 0, cs.width, cs.height);
+        }
+
+        function frame(now) {
+          const dt = Math.min(0.033, (now - last) / 1000);
+          last = now;
+          const t = (now - t0) / 1000;
+          if (anim) {
+            const q = Math.min(1, (now - anim.start) / anim.dur), e = anim.ease(q);
+            k = anim.from + (anim.to - anim.from) * e;
+            pull = {
+              x: anim.pullFrom.x + (anim.pullTo.x - anim.pullFrom.x) * e,
+              y: anim.pullFrom.y + (anim.pullTo.y - anim.pullFrom.y) * e
+            };
+            if (q >= 1) { const d = anim.done; anim = null; if (d) d(); }
           }
-          requestAnimationFrame(step);
+          if (state === "loose") {
+            const sub = 3;
+            for (let s = 0; s < sub; s++) stepSim(dt / sub);
+            renderRibbon(chainPieces());
+            if (chains.every((c) => c.P.every((p) => p.y > H + 150))) {
+              clearRibbon();
+              state = "gone";
+              return;
+            }
+          } else if (state !== "gone") {
+            renderRibbon(bowPieces(k, pull, side, t));
+          }
+          if (state !== "gone") requestAnimationFrame(frame);
         }
 
         function unlockScroll() {
@@ -1600,87 +1976,198 @@
           window.scrollTo(0, 0);
         }
 
-        function startUntieSequence(instant) {
-          if (isUntying || isOpened) return;
-          isUntying = true;
-          isDragging = false;
-          if (dragBar) dragBar.style.width = "100%";
-
-          playMusicNow();
-          resetDragStyles();
-
+        function openDoors(delay, instant) {
           if (instant || prefersReducedMotion) {
             isOpened = true;
-            if (gatefold) gatefold.style.display = "none";
-            if (daylightVeil) daylightVeil.style.display = "none";
+            state = "gone";
+            clearRibbon();
+            intro.classList.add("is-gone");
+            document.body.classList.add("is-open");
             unlockScroll();
             triggerHeroEntrance();
             return;
           }
 
-          if (navigator.vibrate) navigator.vibrate(12);
-          if (gatefold) gatefold.classList.add("phase-untie");
-
-          setTimeout(() => {
-            if (gatefold) gatefold.classList.add("phase-doors");
-            if (daylightVeil) daylightVeil.classList.add("is-parted");
-            triggerShimmerBurst();
+          later(() => {
+            intro.classList.add("is-opening");
+            document.body.classList.add("is-open");
             triggerHeroEntrance();
-          }, 340);
+          }, delay);
 
-          setTimeout(() => {
-            if (gatefold) gatefold.classList.add("is-fading");
+          /* Earlier seamless fade starting 1.2s into the 1.7s swing */
+          later(() => {
+            intro.classList.add("is-fading");
             unlockScroll();
-          }, 1220);
+          }, delay + 1200);
 
-          setTimeout(() => {
+          later(() => {
             isOpened = true;
-            if (gatefold) gatefold.style.display = "none";
-            if (daylightVeil) daylightVeil.style.display = "none";
-          }, 1920);
+            intro.classList.add("is-gone");
+            state = "gone";
+            clearRibbon();
+          }, delay + 1800);
         }
 
-        if (bowHandle) {
-          bowHandle.addEventListener("touchmove", (e) => { e.preventDefault(); }, { passive: false });
-          bowHandle.addEventListener("pointerdown", (e) => {
-            if (isUntying || isOpened) return;
-            e.preventDefault();
-            try { bowHandle.setPointerCapture(e.pointerId); } catch {}
-            isDragging = true;
-            dragStartY = e.clientY;
-          });
-          bowHandle.addEventListener("pointermove", (e) => {
-            if (!isDragging || isUntying || isOpened) return;
-            e.preventDefault();
-            const dy = Math.max(0, e.clientY - dragStartY);
-            dragProgress = Math.min(1, dy / DRAG_THRESHOLD);
-            applyDragTension(dragProgress);
-            if (dragProgress >= 1) startUntieSequence(false);
-          });
-          bowHandle.addEventListener("pointerup", (e) => {
-            if (isUntying && !userPausedMusic && media && media.paused) {
-              playMusicNow();
+        function loosen() {
+          const pcs = bowPieces(1, pull, side, 0).filter((p) => p.kind === "band" || p.kind === "tail");
+          tSim = 0;
+          chains = pcs.map(toChain);
+          for (const c of chains) {
+            if (c.kind === "band") {
+              const end = c.side < 0 ? c.P[0] : c.P[c.P.length - 1];
+              end.pin = true;
             }
-            if (!isDragging || isUntying || isOpened) return;
-            isDragging = false;
-            const dy = Math.abs(e.clientY - dragStartY);
-            if (dy < 16 || dragProgress >= 0.55) startUntieSequence(false);
-            else { dragProgress = 0; applyDragTension(0); }
-          });
-          bowHandle.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startUntieSequence(false); }
+            if (c.kind === "tail") {
+              const v = c.side === side ? 1 : 0.35, d = Math.hypot(pull.x, pull.y) || 1;
+              const vx = pull.x / d * 260 * v, vy = pull.y / d * 260 * v;
+              c.P.forEach((p, i) => {
+                const f = i / (c.P.length - 1);
+                p.px = p.x - vx * f / 60;
+                p.py = p.y - vy * f / 60;
+              });
+            }
+          }
+          state = "loose";
+          later(() => {
+            for (const c of chains) {
+              for (const p of c.P) {
+                if (p.pin) {
+                  p.pin = false;
+                  p.px = p.x - (p.x < cx ? -1.5 : 1.5);
+                }
+              }
+            }
+          }, 500);
+          openDoors(240, false);
+        }
+
+        function untie(instant) {
+          if (state !== "tied") return;
+          state = "untying";
+          playMusicNow(!instant);
+          try { if (navigator.vibrate) navigator.vibrate(10); } catch {}
+          intro.classList.remove("is-idle", "is-dragging");
+          intro.classList.add("is-untying");
+
+          if (instant || !gl || prefersReducedMotion) {
+            clearRibbon();
+            openDoors(0, true);
+            return;
+          }
+
+          const dir = Math.hypot(pull.x, pull.y) > 4 ? pull : { x: side * 10, y: 30 };
+          const dl = Math.hypot(dir.x, dir.y), reach = BW * 0.14;
+          const pullTo = { x: pull.x + dir.x / dl * reach, y: pull.y + dir.y / dl * reach };
+          anim = {
+            from: k,
+            to: 1,
+            pullFrom: { ...pull },
+            pullTo,
+            start: performance.now(),
+            dur: 760 * (1 - k * 0.55),
+            ease: (q) => q * q * (2.2 - 1.2 * q),
+            done: loosen
+          };
+        }
+
+        let start = null, moved = false;
+        grab.addEventListener("pointerdown", (e) => {
+          if (state !== "tied") return;
+          e.preventDefault();
+          start = { x: e.clientX, y: e.clientY };
+          moved = false;
+          anim = null;
+          side = e.clientX < cx ? -1 : 1;
+          try { grab.setPointerCapture(e.pointerId); } catch {}
+          intro.classList.remove("is-idle");
+          intro.classList.add("is-dragging");
+        });
+
+        grab.addEventListener("pointermove", (e) => {
+          if (!start || state !== "tied") return;
+          e.preventDefault();
+          const dx = e.clientX - start.x, dy = e.clientY - start.y, d = Math.hypot(dx, dy);
+          if (d > 6) moved = true;
+          const p = Math.min(1, d / PULL_PX);
+          const give = Math.min(BW * 0.34, d * 0.6) / (d || 1);
+          pull = { x: dx * give, y: dy * give };
+          k = 0.3 * Math.pow(p, 1.3);
+          if (p >= 1) { start = null; untie(false); }
+        });
+
+        function releaseGrab() {
+          if (!start || state !== "tied") return;
+          start = null;
+          intro.classList.remove("is-dragging");
+          if (!moved || k > 0.14) { untie(false); return; }
+          anim = {
+            from: k,
+            to: 0,
+            pullFrom: { ...pull },
+            pullTo: { x: 0, y: 0 },
+            start: performance.now(),
+            dur: 600,
+            ease: (q) => 1 - Math.pow(1 - q, 3) * Math.cos(q * 5.5),
+            done: () => intro.classList.add("is-idle")
+          };
+        }
+
+        grab.addEventListener("pointerup", releaseGrab);
+        grab.addEventListener("pointercancel", () => { start = null; releaseGrab(); });
+        grab.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); untie(false); }
+        });
+
+        intro.addEventListener("click", (e) => {
+          if (e.target.closest(".intro-topbar") || e.target === grab) return;
+          untie(false);
+        });
+
+        if (skipIntroBtn) {
+          skipIntroBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            untie(true);
           });
         }
 
-        if (skipIntroBtn) skipIntroBtn.addEventListener("click", () => startUntieSequence(true));
+        /* Boot textures, doors & WebGL ribbon */
+        layoutRibbon();
+        drawAllDoors();
 
-        if ($("music-toggle-btn")) {
-          $("music-toggle-btn").addEventListener("click", () => {
-            if (media && !media.paused && !media.ended) pauseMusicNow();
-            else playMusicNow();
-          });
-        }
+        let resizeTimer;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            if (state === "tied") {
+              layoutRibbon();
+              drawAllDoors();
+            }
+          }, 140);
+        });
 
+        Promise.all([
+          loadImageAsDataURL("velvet-plain.webp", () => plainDataUrl),
+          loadImageAsDataURL("velvet.webp", () => quiltDataUrl),
+          loadSatinSource("band-tile.webp")
+        ]).then(([pUrl, qUrl, satinSrc]) => {
+          plainDataUrl = pUrl;
+          quiltDataUrl = qUrl;
+          if (state === "tied") drawAllDoors();
+
+          let ok = false;
+          try { ok = initGL(satinSrc); } catch { ok = false; gl = null; }
+          if (!ok) {
+            intro.classList.add("no-gl");
+            return;
+          }
+          last = performance.now();
+          t0 = last;
+          requestAnimationFrame(frame);
+        });
+
+        /* ===================================================================
+           COUNTDOWN, CALENDAR (.ICS), E-CARD (PNG) & GOOGLE SHEETS RSVP
+           =================================================================== */
         const targetMs = new Date(CONFIG.eventDateISO).getTime();
         const pad = (n) => String(n).padStart(2, "0");
 
@@ -1879,3 +2366,4 @@
   </script>
 </body>
 </html>
+
