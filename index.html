@@ -139,6 +139,7 @@
     }
 
     #gatefold.phase-untie #bow-backlight {
+      animation: none !important;
       opacity: 1;
       transform: translate3d(-50%, -50%, 0) scale(1.65);
     }
@@ -286,14 +287,9 @@
     }
     #bow-handle:active { cursor: grabbing; }
 
-    
     @keyframes bowBreatheSmooth {
-      0%, 100% {
-        transform: scale3d(1, 1, 1) rotate(0.02deg);
-      }
-      50% {
-        transform: scale3d(1.022, 1.022, 1) rotate(0.02deg);
-      }
+      0%, 100% { transform: scale3d(1, 1, 1) rotate(0.02deg); }
+      50% { transform: scale3d(1.022, 1.022, 1) rotate(0.02deg); }
     }
 
     #satin-bow-svg {
@@ -314,7 +310,8 @@
     #gatefold.phase-untie #bow-handle #satin-bow-svg {
       animation: none;
     }
-        .bow-part {
+
+    .bow-part {
       transition: opacity 0.35s ease;
     }
 
@@ -324,34 +321,14 @@
       pointer-events: none;
     }
 
-
-
-    .bow-part {
-      transform-box: fill-box;
-      will-change: transform, opacity;
-      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    #bow-loop-left { transform-origin: right center; }
-    #bow-loop-right { transform-origin: left center; }
-    #bow-tail-left { transform-origin: top right; }
-    #bow-tail-right { transform-origin: top left; }
-    #bow-knot { transform-origin: center center; }
-
-    #gatefold.phase-untie #bow-handle { animation: none; opacity: 0; pointer-events: none; }
-    #gatefold.phase-untie #bow-loop-left { transform: scaleX(0.14) scaleY(0.68) translateX(22px); opacity: 0; }
-    #gatefold.phase-untie #bow-loop-right { transform: scaleX(0.14) scaleY(0.68) translateX(-22px); opacity: 0; }
-    #gatefold.phase-untie #bow-tail-left { transform: translate(-28px, 56px) rotate(-12deg) scaleY(1.08); opacity: 0; }
-    #gatefold.phase-untie #bow-tail-right { transform: translate(28px, 56px) rotate(12deg) scaleY(1.08); opacity: 0; }
-    #gatefold.phase-untie #bow-knot { transform: scale(0.55) translateY(14px); opacity: 0; }
-
     #gatefold-ui {
       position: absolute;
       inset: 0;
       z-index: 40;
       pointer-events: none;
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #gatefold.phase-untie #gatefold-ui { opacity: 0; transform: translateY(6px); }
+    #gatefold.phase-untie #gatefold-ui { opacity: 0; }
 
     .gold-foil-text {
       background: linear-gradient(135deg, #CFA65B 0%, #FFF7E0 36%, #D7B166 56%, #F7E5BC 78%, #A87E36 100%);
@@ -366,6 +343,7 @@
       50% { transform: translate3d(0, 5px, 0); opacity: 1; }
     }
     .chevron-bounce { animation: gentleBounce 2.1s ease-in-out infinite; }
+    #gatefold.phase-untie .chevron-bounce { animation: none !important; }
 
     #burst-canvas {
       position: fixed;
@@ -445,7 +423,6 @@
     }
     html[dir="rtl"] #scroll-progress-thread { transform-origin: right center; }
 
-    /* Smooth "emerging out of nowhere" materialize reveal on scroll */
     .scroll-reveal {
       opacity: 0;
       transform: translate3d(0, 26px, 0) scale(0.985);
@@ -517,6 +494,32 @@
       letter-spacing: 0 !important;
       text-transform: none !important;
       line-height: 2.15 !important;
+    }
+
+    /* 100% ristefri mobil-fiks: kun lysstyrke (opacity) på mobil, ingen piksel-flytting */
+    @keyframes glowPulseMobile {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+
+    @keyframes arrowFadeMobile {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    @media (hover: none), (max-width: 768px) {
+      #bow-handle.is-idle,
+      #bow-handle.is-idle #satin-bow-svg {
+        animation: none !important;
+      }
+
+      #bow-backlight {
+        animation: glowPulseMobile 3.8s ease-in-out infinite;
+      }
+
+      .chevron-bounce {
+        animation: arrowFadeMobile 2.2s ease-in-out infinite !important;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1491,11 +1494,6 @@
         const gatefold = $("gatefold");
         const bowBacklight = $("bow-backlight");
         const bowHandle = $("bow-handle");
-        const loopL = $("bow-loop-left");
-        const loopR = $("bow-loop-right");
-        const tailL = $("bow-tail-left");
-        const tailR = $("bow-tail-right");
-        const knot = $("bow-knot");
         const dragBar = $("drag-progress-bar");
         const skipIntroBtn = $("skip-intro-btn");
         const daylightVeil = $("daylight-veil");
@@ -1517,18 +1515,8 @@
           }
           if (p > 0) {
             if (bowHandle) bowHandle.classList.remove("is-idle");
-            if (loopL) loopL.style.transform = `scaleX(${(1 - p * 0.2).toFixed(3)}) scaleY(${(1 - p * 0.05).toFixed(3)})`;
-            if (loopR) loopR.style.transform = `scaleX(${(1 - p * 0.2).toFixed(3)}) scaleY(${(1 - p * 0.05).toFixed(3)})`;
-            if (tailL) tailL.style.transform = `translateY(${(p * 16).toFixed(1)}px) scaleY(${(1 + p * 0.1).toFixed(3)})`;
-            if (tailR) tailR.style.transform = `translateY(${(p * 16).toFixed(1)}px) scaleY(${(1 + p * 0.1).toFixed(3)})`;
-            if (knot) knot.style.transform = `scale(${(1 - p * 0.07).toFixed(3)}) translateY(${(p * 4).toFixed(1)}px)`;
           } else {
             if (bowHandle) bowHandle.classList.add("is-idle");
-            if (loopL) loopL.style.transform = "";
-            if (loopR) loopR.style.transform = "";
-            if (tailL) tailL.style.transform = "";
-            if (tailR) tailR.style.transform = "";
-            if (knot) knot.style.transform = "";
           }
         }
 
@@ -1610,12 +1598,6 @@
           if (dragBar) dragBar.style.width = "100%";
 
           playMusicNow();
-
-          if (loopL) loopL.style.transform = "";
-          if (loopR) loopR.style.transform = "";
-          if (tailL) tailL.style.transform = "";
-          if (tailR) tailR.style.transform = "";
-          if (knot) knot.style.transform = "";
 
           if (instant || prefersReducedMotion) {
             isOpened = true;
