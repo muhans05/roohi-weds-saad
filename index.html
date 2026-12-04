@@ -286,18 +286,45 @@
     }
     #bow-handle:active { cursor: grabbing; }
 
-    @keyframes bowBreathe {
-      0%, 100% { transform: translate3d(-50%, -44%, 0) scale(1); }
-      50% { transform: translate3d(-50%, -44%, 0) scale(1.014); }
+    
+    @keyframes bowBreatheSmooth {
+      0%, 100% {
+        transform: scale3d(1, 1, 1) rotate(0.02deg);
+      }
+      50% {
+        transform: scale3d(1.022, 1.022, 1) rotate(0.02deg);
+      }
     }
-    #bow-handle.is-idle { animation: bowBreathe 3.8s ease-in-out infinite; }
 
     #satin-bow-svg {
       width: 100%;
       height: auto;
       display: block;
       overflow: visible;
+      transform-origin: center center;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
+
+    #bow-handle.is-idle #satin-bow-svg {
+      animation: bowBreatheSmooth 4.2s ease-in-out infinite;
+    }
+
+    #gatefold.phase-untie #bow-handle #satin-bow-svg {
+      animation: none;
+    }
+        .bow-part {
+      transition: opacity 0.35s ease;
+    }
+
+    #gatefold.phase-untie #bow-handle {
+      opacity: 0;
+      transform: translate3d(-50%, -44%, 0) scale(0.92);
+      pointer-events: none;
+    }
+
+
 
     .bow-part {
       transform-box: fill-box;
