@@ -496,7 +496,7 @@
       line-height: 2.15 !important;
     }
 
-    /* 100% ristefri mobil-fiks: kun lysstyrke (opacity) på mobil, ingen piksel-flytting */
+    /* 100% ristefri mobil-fiks: kun lysstyrke (opacity) i hvilemodus på mobil */
     @keyframes glowPulseMobile {
       0%, 100% { opacity: 0.55; }
       50% { opacity: 0.95; }
@@ -1494,6 +1494,8 @@
         const gatefold = $("gatefold");
         const bowBacklight = $("bow-backlight");
         const bowHandle = $("bow-handle");
+        const ribbonLeft = document.querySelector(".ribbon-band-left");
+        const ribbonRight = document.querySelector(".ribbon-band-right");
         const dragBar = $("drag-progress-bar");
         const skipIntroBtn = $("skip-intro-btn");
         const daylightVeil = $("daylight-veil");
@@ -1507,6 +1509,21 @@
 
         renderProgramme();
 
+        function resetDragStyles() {
+          if (bowHandle) {
+            bowHandle.style.transition = "";
+            bowHandle.style.transform = "";
+          }
+          if (ribbonLeft) {
+            ribbonLeft.style.transition = "";
+            ribbonLeft.style.transform = "";
+          }
+          if (ribbonRight) {
+            ribbonRight.style.transition = "";
+            ribbonRight.style.transform = "";
+          }
+        }
+
         function applyDragTension(p) {
           if (dragBar) dragBar.style.width = `${Math.round(p * 100)}%`;
           if (bowBacklight) {
@@ -1514,9 +1531,22 @@
             bowBacklight.style.transform = `translate3d(-50%, -50%, 0) scale(${(1 + p * 0.42).toFixed(3)})`;
           }
           if (p > 0) {
-            if (bowHandle) bowHandle.classList.remove("is-idle");
+            if (bowHandle) {
+              bowHandle.classList.remove("is-idle");
+              bowHandle.style.transition = "none";
+              bowHandle.style.transform = `translate3d(-50%, calc(-44% + ${(p * 28).toFixed(1)}px), 0) scale3d(${(1 - p * 0.06).toFixed(3)}, ${(1 + p * 0.06).toFixed(3)}, 1)`;
+            }
+            if (ribbonLeft) {
+              ribbonLeft.style.transition = "none";
+              ribbonLeft.style.transform = `translate3d(${(-p * 22).toFixed(1)}px, -50%, 0)`;
+            }
+            if (ribbonRight) {
+              ribbonRight.style.transition = "none";
+              ribbonRight.style.transform = `translate3d(${(p * 22).toFixed(1)}px, -50%, 0)`;
+            }
           } else {
             if (bowHandle) bowHandle.classList.add("is-idle");
+            resetDragStyles();
           }
         }
 
@@ -1598,6 +1628,7 @@
           if (dragBar) dragBar.style.width = "100%";
 
           playMusicNow();
+          resetDragStyles();
 
           if (instant || prefersReducedMotion) {
             isOpened = true;
@@ -1869,4 +1900,3 @@
   </script>
 </body>
 </html>
-
