@@ -465,16 +465,6 @@
       vertical-align: bottom;
     }
 
-    @keyframes threadDrop {
-      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
-      45% { transform: scaleY(1); transform-origin: top; opacity: 1; }
-      55% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
-      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
-    }
-    .scroll-thread-line {
-      animation: threadDrop 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    }
-
     .rsvp-input {
       background-color: #FFFDF9;
       border: 1.5px solid rgba(158, 120, 50, 0.42);
@@ -935,15 +925,6 @@
           <p id="countdown-complete" class="hidden i18n-text font-serif italic text-velvet text-xl font-semibold" data-i18n="cd_done">
             Alhamdulillah! The Baraat Celebration Has Begun.
           </p>
-
-          <div class="hero-stagger delay-6 pt-5 flex flex-col items-center gap-2">
-            <a href="#chapter-blessing" class="i18n-text font-sans text-[10px] font-semibold tracking-[0.28em] uppercase text-gold-dark hover:text-velvet transition-colors" data-i18n="scroll_explore">
-              Scroll to explore
-            </a>
-            <div class="w-px h-10 bg-gold/25 overflow-hidden" aria-hidden="true">
-              <div class="scroll-thread-line w-full h-full bg-gradient-to-b from-transparent via-gold to-gold-dark"></div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1258,7 +1239,6 @@
           cd_minutes: "Minutes",
           cd_seconds: "Seconds",
           cd_done: "Alhamdulillah! The Baraat Celebration Has Begun.",
-          scroll_explore: "Scroll to explore",
           blessing_eyebrow: "The Sacred Union",
           verse_trans: "“And one of His signs is that He created for you spouses from among yourselves so that you may find comfort in them. And He has placed between you compassion and mercy.”",
           ceremony_eyebrow: "Celebration Timings",
@@ -1310,7 +1290,6 @@
           cd_minutes: "منٹ",
           cd_seconds: "سیکنڈ",
           cd_done: "الحمدللہ! بارات کی تقریب شروع ہو چکی ہے۔",
-          scroll_explore: "نیچے اسکرول کریں",
           blessing_eyebrow: "مبارک رشتہ",
           verse_trans: "«اور اس کی نشانیوں میں سے ہے کہ اس نے تمہارے لیے تمہاری ہی جنس سے جوڑے پیدا کیے تاکہ تم ان کے پاس سکون پاؤ، اور تمہارے درمیان محبت اور رحمت پیدا فرما دی۔»",
           ceremony_eyebrow: "تقریب کے اوقات",
