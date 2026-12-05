@@ -18,11 +18,6 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
-  <!-- Preload textures if present in repo root -->
-  <link rel="preload" as="image" href="band-tile.webp" />
-  <link rel="preload" as="image" href="velvet.webp" />
-  <link rel="preload" as="image" href="velvet-plain.webp" />
-
   <!-- Editorial & Bilingual Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -111,7 +106,7 @@
     }
 
     /* =========================================================================
-       1. MUGHAL VELVET DOORS & 3D WEBGL SATIN RIBBON (MOBILE 60 FPS OPTIMIZED)
+       1. MUGHAL VELVET DOORS & 3D WEBGL SATIN RIBBON (MOBILE 60 FPS)
        ========================================================================= */
     .intro {
       position: fixed;
@@ -129,7 +124,7 @@
     .intro.is-gone { display: none; }
     .intro.is-opening {
       background: transparent;
-      transition: background 0.45s ease 0.12s;
+      transition: background 0.4s ease 0.1s;
     }
 
     /* Expanding golden light slit growing out of the door seam */
@@ -150,8 +145,8 @@
       );
       will-change: transform, opacity;
       transition:
-        transform 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
-        opacity 0.65s ease 0.02s;
+        transform 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+        opacity 0.6s ease 0.02s;
     }
     .intro.is-opening .spill {
       opacity: 1;
@@ -162,34 +157,32 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      perspective: 1900px;
+      perspective: 1800px;
+      -webkit-perspective: 1800px;
       perspective-origin: 50% 46%;
+      -webkit-perspective-origin: 50% 46%;
     }
 
     .door {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 50.15%;
-      transform-style: preserve-3d;
+      width: 50.2%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       will-change: transform;
       overflow: hidden;
+      transform: rotateY(0deg);
     }
-    .door--l { left: 0; transform-origin: 0 50%; }
-    .door--r { right: 0; transform-origin: 100% 50%; }
+    .door--l { left: 0; transform-origin: 0% 50%; -webkit-transform-origin: 0% 50%; }
+    .door--r { right: 0; transform-origin: 100% 50%; -webkit-transform-origin: 100% 50%; }
 
-    .door canvas,
-    .door svg {
+    .door canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       display: block;
-    }
-    .door.is-rasterized svg {
-      display: none;
     }
 
     .door-shade {
@@ -201,20 +194,20 @@
       will-change: opacity;
     }
 
-    /* Snappy 1.7s swing + earlier seamless fade */
+    /* Smooth 1.6s 3D swing */
     .intro.is-opening .door {
-      transition: transform 1.7s cubic-bezier(0.55, 0.02, 0.18, 1);
+      transition: transform 1.6s cubic-bezier(0.5, 0.02, 0.18, 1);
     }
     .intro.is-opening .door--r { transition-delay: 0.05s; }
-    .intro.is-opening .door--l { transform: rotateY(86deg); }
-    .intro.is-opening .door--r { transform: rotateY(-86deg); }
+    .intro.is-opening .door--l { transform: rotateY(88deg); }
+    .intro.is-opening .door--r { transform: rotateY(-88deg); }
     .intro.is-opening .door-shade {
-      opacity: 0.72;
-      transition: opacity 1.7s cubic-bezier(0.55, 0.02, 0.18, 1);
+      opacity: 0.7;
+      transition: opacity 1.6s cubic-bezier(0.5, 0.02, 0.18, 1);
     }
     .intro.is-fading {
       opacity: 0;
-      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
@@ -245,7 +238,7 @@
       text-align: center;
       pointer-events: none;
       z-index: 4;
-      transition: opacity 0.45s ease, transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+      transition: opacity 0.42s ease, transform 0.65s cubic-bezier(0.3, 0, 0.2, 1);
     }
     .lettering--top { top: 10.5%; }
     .lettering--bot { bottom: 7.5%; }
@@ -306,9 +299,9 @@
     .grab {
       position: absolute;
       left: 50%;
-      top: calc(var(--bow-w) * -0.38);
-      width: calc(var(--bow-w) * 1.15);
-      height: calc(var(--bow-w) * 1.08);
+      top: calc(var(--bow-w) * -0.4);
+      width: calc(var(--bow-w) * 1.18);
+      height: calc(var(--bow-w) * 1.12);
       transform: translateX(-50%);
       cursor: grab;
       touch-action: none;
@@ -324,7 +317,7 @@
     }
     .grab:focus-visible { box-shadow: 0 0 0 2px var(--gold-hi); }
     .intro.is-dragging .grab { cursor: grabbing; }
-    .intro.is-untying .glow { opacity: 0; transition: opacity 0.5s ease; animation: none; }
+    .intro.is-untying .glow { opacity: 0; transition: opacity 0.45s ease; animation: none; }
     .intro.is-untying .lettering { opacity: 0; }
     .intro.is-untying .lettering--top { transform: translate3d(0, -10px, 0); }
     .intro.is-untying .lettering--bot { transform: translate3d(0, 10px, 0); }
@@ -337,7 +330,6 @@
       pointer-events: none;
       z-index: 7;
     }
-    .intro.no-gl .l-cue { visibility: hidden; }
 
     /* "Camera through the door" depth glide on the invitation behind */
     #hero-frame-inner {
@@ -345,8 +337,8 @@
       opacity: 0.4;
       will-change: transform, opacity;
       transition:
-        transform 1.55s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 1.15s ease;
+        transform 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 1.1s ease;
     }
     body.is-open #hero-frame-inner {
       transform: scale3d(1, 1, 1);
@@ -489,16 +481,6 @@
       text-transform: none !important;
       line-height: 2.15 !important;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .scroll-reveal, .hero-stagger, #hero-frame-inner { opacity: 1 !important; transform: none !important; }
-      .intro.is-opening .door { transition: opacity 0.4s; opacity: 0; transform: none !important; }
-    }
   </style>
 </head>
 <body class="gate-locked font-serif antialiased selection:bg-velvet selection:text-ivory">
@@ -514,12 +496,10 @@
 
     <div class="stage" aria-hidden="true">
       <div class="door door--l" id="doorBoxL">
-        <svg id="doorL"></svg>
         <canvas id="doorCanvasL"></canvas>
         <div class="door-shade"></div>
       </div>
       <div class="door door--r" id="doorBoxR">
-        <svg id="doorR"></svg>
         <canvas id="doorCanvasR"></canvas>
         <div class="door-shade"></div>
       </div>
@@ -959,7 +939,6 @@
         }
       };
 
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isMobile = window.innerWidth < 768;
       let toastTimer = null;
 
@@ -1146,9 +1125,9 @@
       }
 
       /* =====================================================================
-         TEXTURE LOADER WITH PROCEDURAL FALLBACKS
+         INSTANT PROCEDURAL TEXTURES (0ms BOOT) + ASYNC WEBP UPGRADE
          ===================================================================== */
-      function buildProceduralVelvet(quilted) {
+      function buildProceduralVelvetCanvas(quilted) {
         const size = quilted ? 112 : 128;
         const c = document.createElement("canvas");
         c.width = size; c.height = size;
@@ -1198,7 +1177,7 @@
           drawGrid(0, 0, "rgba(14, 1, 5, 0.68)", 2.2);
           drawGrid(0.7, 0.7, "rgba(218, 170, 106, 0.42)", 1.0, [4, 4]);
         }
-        return c.toDataURL("image/jpeg", 0.88);
+        return c;
       }
 
       function buildProceduralSatinCanvas() {
@@ -1228,37 +1207,278 @@
         return c;
       }
 
-      function loadImageAsDataURL(src, fallbackFn) {
-        return new Promise((resolve) => {
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onload = () => {
-            try {
-              const c = document.createElement("canvas");
-              c.width = img.naturalWidth;
-              c.height = img.naturalHeight;
-              c.getContext("2d").drawImage(img, 0, 0);
-              resolve(c.toDataURL("image/jpeg", 0.9));
-            } catch {
-              resolve(fallbackFn());
-            }
-          };
-          img.onerror = () => resolve(fallbackFn());
-          img.src = src;
-        });
-      }
+      /* =====================================================================
+         FAST NATIVE 2D CANVAS MUGHAL DOORS (ZERO SVG FILTERS, <10ms RENDER)
+         ===================================================================== */
+      function drawMughalDoorCanvas(canvasEl, W, H, mirror, plainSrc, quiltSrc) {
+        const dpr = Math.min(isMobile ? 1.5 : 2, window.devicePixelRatio || 1);
+        canvasEl.width = Math.round(W * dpr);
+        canvasEl.height = Math.round(H * dpr);
+        const ctx = canvasEl.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (mirror) {
+          ctx.translate(W, 0);
+          ctx.scale(-1, 1);
+        }
 
-      function loadSatinSource(src) {
-        return new Promise((resolve) => {
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onload = () => {
-            if (img.naturalWidth > 0) resolve(img);
-            else resolve(buildProceduralSatinCanvas());
-          };
-          img.onerror = () => resolve(buildProceduralSatinCanvas());
-          img.src = src;
-        });
+        const phone = W < 340;
+        const m1 = phone ? 9 : 14;
+        const bw = phone ? 16 : 26;
+        const m2 = m1 + bw + 8;
+        const seam = phone ? 5 : 8;
+        const ribbonY = H * 0.46;
+        const bowW = Math.min(window.innerWidth * 0.78, window.innerHeight * 0.5, 480);
+        const bandH = bowW * 0.2044;
+        const gap = Math.max(16, bandH * 0.5 + 14);
+        const fx1 = W - seam - (m2 - m1) - 2;
+        const x0 = m2 + (phone ? 9 : 16), x1 = fx1 - (phone ? 9 : 16);
+        const yTop = m2 + (phone ? 10 : 18), yUpB = ribbonY - gap, yLowT = ribbonY + gap, yBot = H - m2 - (phone ? 10 : 18);
+
+        /* Metallic gold gradients */
+        const goldV = ctx.createLinearGradient(0, 0, 0, H);
+        goldV.addColorStop(0, "#f6e3b0");
+        goldV.addColorStop(0.45, "#c79e55");
+        goldV.addColorStop(0.55, "#9b7537");
+        goldV.addColorStop(1, "#e5c785");
+
+        const goldH = ctx.createLinearGradient(0, 0, W, 0);
+        goldH.addColorStop(0, "#8f6b34");
+        goldH.addColorStop(0.35, "#f4e0ab");
+        goldH.addColorStop(0.5, "#fff4d6");
+        goldH.addColorStop(0.7, "#c49b52");
+        goldH.addColorStop(1, "#7d5a28");
+
+        const goldD = ctx.createLinearGradient(0, 0, W, H);
+        goldD.addColorStop(0, "#8a6630");
+        goldD.addColorStop(0.25, "#f2da9e");
+        goldD.addColorStop(0.5, "#c9a257");
+        goldD.addColorStop(0.78, "#e8cd8d");
+        goldD.addColorStop(1, "#9c7639");
+
+        /* 1. Plain velvet ground + directional lighting */
+        const plainPat = ctx.createPattern(plainSrc, "repeat");
+        ctx.fillStyle = plainPat || "#3e0a18";
+        ctx.fillRect(0, 0, W, H);
+
+        const light = ctx.createLinearGradient(W, 0, 0, 0);
+        light.addColorStop(0, "rgba(255, 176, 160, 0.08)");
+        light.addColorStop(1, "rgba(0, 0, 0, 0.28)");
+        ctx.fillStyle = light;
+        ctx.fillRect(0, 0, W, H);
+
+        /* 2. Outer gilt moulding & meeting edge bevel */
+        ctx.strokeStyle = goldV;
+        ctx.lineWidth = phone ? 2 : 2.6;
+        ctx.strokeRect(m1, m1, W - m1 - seam + 2, H - 2 * m1);
+        ctx.lineWidth = 0.9;
+        ctx.globalAlpha = 0.8;
+        ctx.strokeRect(m1 + 5, m1 + 5, W - m1 - seam - 8, H - 2 * m1 - 10);
+        ctx.globalAlpha = 1;
+
+        ctx.fillStyle = goldH;
+        ctx.fillRect(W - 4, 0, 4, H);
+        ctx.fillStyle = "rgba(26, 2, 7, 0.85)";
+        ctx.fillRect(W - 5, 0, 1, H);
+
+        /* 3. Studded rosette border */
+        function drawRosette(x, y, r) {
+          ctx.fillStyle = goldD;
+          for (let a = 0; a < 4; a++) {
+            const ang = (a * Math.PI) / 2;
+            ctx.beginPath();
+            ctx.ellipse(x + Math.cos(ang) * r * 0.48, y + Math.sin(ang) * r * 0.48, r * 0.42, r * 0.24, ang, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.beginPath();
+          ctx.arc(x, y, r * 0.24, 0, Math.PI * 2);
+          ctx.fillStyle = "#6e1a2c";
+          ctx.fill();
+          ctx.strokeStyle = goldD;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+
+        const rs = phone ? 4.5 : 6.2, stepH = phone ? 30 : 44;
+        const bx0 = (m1 + 5 + m2) / 2, bx1 = (fx1 + W - seam - 3) / 2, by0 = bx0, by1 = H - bx0;
+        const nx = Math.max(2, Math.round((bx1 - bx0) / stepH));
+        const ny = Math.max(2, Math.round((by1 - by0) / stepH));
+        for (let i = 0; i <= nx; i++) {
+          const x = bx0 + ((bx1 - bx0) * i) / nx;
+          drawRosette(x, by0, rs);
+          drawRosette(x, by1, rs);
+        }
+        for (let j = 1; j < ny; j++) {
+          const y = by0 + ((by1 - by0) * j) / ny;
+          if (Math.abs(y - ribbonY) < bandH * 0.7) continue;
+          drawRosette(bx0, y, rs);
+          drawRosette(bx1, y, rs);
+        }
+
+        /* 4. Inner frame + corner filigree */
+        ctx.strokeStyle = goldV;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(m2, m2, fx1 - m2, H - 2 * m2);
+
+        const cs = phone ? 28 : 44;
+        function drawCorner(x, y, sx, sy) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(sx, sy);
+          ctx.strokeStyle = goldD;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(2, cs);
+          ctx.quadraticCurveTo(2, 2, cs, 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(9, 9);
+          ctx.quadraticCurveTo(18, 18, cs * 0.65, 13);
+          ctx.moveTo(9, 9);
+          ctx.quadraticCurveTo(18, 18, 13, cs * 0.65);
+          ctx.stroke();
+          ctx.fillStyle = goldD;
+          ctx.beginPath();
+          ctx.arc(10, 10, 2.2, 0, Math.PI * 2);
+          ctx.arc(cs * 0.45, cs * 0.45, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        drawCorner(m2 + 3, m2 + 3, 1, 1);
+        drawCorner(fx1 - 3, m2 + 3, -1, 1);
+        drawCorner(m2 + 3, H - m2 - 3, 1, -1);
+        drawCorner(fx1 - 3, H - m2 - 3, -1, -1);
+
+        /* 5. Quilted ogee arch upper panel & notched lower panel */
+        const quiltPat = ctx.createPattern(quiltSrc, "repeat");
+        const upH = yUpB - yTop;
+        const cols = Math.max(1, Math.min(3, Math.round((x1 - x0) / Math.max(170, upH * 1.05))));
+        const cgap = phone ? 10 : 18;
+        const colW = (x1 - x0 - cgap * (cols - 1)) / cols;
+
+        function fillRecessedPanel(tracePath) {
+          ctx.save();
+          tracePath();
+          ctx.fillStyle = quiltPat || "#4d0f20";
+          ctx.fill();
+          ctx.clip();
+          ctx.strokeStyle = "rgba(8, 0, 3, 0.58)";
+          ctx.lineWidth = 16;
+          tracePath();
+          ctx.stroke();
+          ctx.restore();
+
+          tracePath();
+          ctx.strokeStyle = goldD;
+          ctx.lineWidth = phone ? 4.2 : 5.4;
+          ctx.stroke();
+
+          tracePath();
+          ctx.strokeStyle = "#4d0f20";
+          ctx.lineWidth = phone ? 1.6 : 2.2;
+          ctx.stroke();
+        }
+
+        for (let k = 0; k < cols; k++) {
+          const ax0 = x0 + k * (colW + cgap), ax1 = ax0 + colW, aw = colW, axm = (ax0 + ax1) / 2;
+          const aTop = yTop + (phone ? 26 : 38);
+          const archH = Math.min(aw * 0.55, (yUpB - aTop) * 0.48);
+          const ys = aTop + archH;
+
+          fillRecessedPanel(() => {
+            ctx.beginPath();
+            ctx.moveTo(ax0, yUpB);
+            ctx.lineTo(ax0, ys);
+            ctx.bezierCurveTo(ax0, ys - archH * 0.55, axm - aw * 0.26, aTop + archH * 0.5, axm, aTop);
+            ctx.bezierCurveTo(axm + aw * 0.26, aTop + archH * 0.5, ax1, ys - archH * 0.55, ax1, ys);
+            ctx.lineTo(ax1, yUpB);
+            ctx.closePath();
+          });
+
+          /* Onion-dome finial above arch */
+          const fs = phone ? 0.78 : 1;
+          ctx.save();
+          ctx.translate(axm, aTop - 4);
+          ctx.scale(fs, fs);
+          ctx.fillStyle = goldD;
+          ctx.beginPath();
+          ctx.moveTo(0, -24);
+          ctx.bezierCurveTo(5, -18, 9, -14, 9, -9);
+          ctx.bezierCurveTo(9, -4, 5, -2, 0, -2);
+          ctx.bezierCurveTo(-5, -2, -9, -4, -9, -9);
+          ctx.bezierCurveTo(-9, -14, -5, -18, 0, -24);
+          ctx.fill();
+          ctx.fillRect(-6, -1, 12, 2.2);
+          ctx.beginPath();
+          ctx.arc(0, -28, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          /* Lower notched panel */
+          const r = phone ? 10 : 16, ly0 = yLowT + (phone ? 12 : 18), ly1 = yBot;
+          fillRecessedPanel(() => {
+            ctx.beginPath();
+            ctx.moveTo(ax0 + r, ly0);
+            ctx.lineTo(ax1 - r, ly0);
+            ctx.arc(ax1, ly0, r, Math.PI, Math.PI * 0.5, true);
+            ctx.lineTo(ax1, ly1 - r);
+            ctx.arc(ax1, ly1, r, -Math.PI * 0.5, Math.PI, true);
+            ctx.lineTo(ax0 + r, ly1);
+            ctx.arc(ax0, ly1, r, 0, -Math.PI * 0.5, true);
+            ctx.lineTo(ax0, ly0 + r);
+            ctx.arc(ax0, ly0, r, Math.PI * 0.5, 0, true);
+            ctx.closePath();
+          });
+
+          /* Central lozenge medallion */
+          const lz = Math.min(phone ? 22 : 30, (ly1 - ly0) * 0.22, aw * 0.22);
+          const lym = (ly0 + ly1) / 2;
+          ctx.strokeStyle = goldD;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(axm, lym - lz);
+          ctx.lineTo(axm + lz * 0.62, lym);
+          ctx.lineTo(axm, lym + lz);
+          ctx.lineTo(axm - lz * 0.62, lym);
+          ctx.closePath();
+          ctx.stroke();
+          drawRosette(axm, lym, lz * 0.28);
+        }
+
+        /* 6. Beaded rails above and below ribbon */
+        for (const ryLine of [ribbonY - gap + 6, ribbonY + gap - 6]) {
+          ctx.strokeStyle = goldH;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x0 - 4, ryLine - 3); ctx.lineTo(x1 + 4, ryLine - 3);
+          ctx.moveTo(x0 - 4, ryLine + 3); ctx.lineTo(x1 + 4, ryLine + 3);
+          ctx.stroke();
+          ctx.fillStyle = goldD;
+          for (let x = x0 + 6; x < x1 - 4; x += phone ? 10 : 12) {
+            ctx.beginPath();
+            ctx.arc(x, ryLine, 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        /* 7. Gilt door pull bar near meeting edge */
+        const hx = W - seam - (phone ? 13 : 20), hh = Math.min(H * 0.16, 140);
+        ctx.fillStyle = goldV;
+        ctx.fillRect(hx - 5, ribbonY - hh / 2 - 14, 10, 14);
+        ctx.fillRect(hx - 5, ribbonY + hh / 2, 10, 14);
+        ctx.fillStyle = goldH;
+        ctx.fillRect(hx - 2.6, ribbonY - hh / 2 - 6, 5.2, hh + 12);
+        ctx.fillStyle = goldD;
+        ctx.beginPath();
+        ctx.arc(hx, ribbonY - hh / 2 - 18, 2.2, 0, Math.PI * 2);
+        ctx.arc(hx, ribbonY + hh / 2 + 18, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* 8. Warm vignette */
+        const vig = ctx.createRadialGradient(W, H * 0.46, W * 0.2, W, H * 0.46, Math.max(W * 1.25, H * 0.8));
+        vig.addColorStop(0.35, "rgba(0, 0, 0, 0)");
+        vig.addColorStop(1, "rgba(5, 0, 10, 0.56)");
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, W, H);
       }
 
       document.addEventListener("DOMContentLoaded", () => {
@@ -1299,8 +1519,7 @@
 
         function observeScrollReveals() {
           document.querySelectorAll(".scroll-reveal:not(.is-visible)").forEach((el) => {
-            if (prefersReducedMotion) el.classList.add("is-visible");
-            else revealObserver.observe(el);
+            revealObserver.observe(el);
           });
         }
 
@@ -1384,215 +1603,19 @@
         }
 
         /* ===================================================================
-           MUGHAL DOORS SVG + CANVAS RASTERIZATION (60 FPS ON MOBILE)
+           INSTANT DOOR RENDER + SINGLE-UPLOAD WEBGL SATIN RIBBON
            =================================================================== */
-        let plainDataUrl = buildProceduralVelvet(false);
-        let quiltDataUrl = buildProceduralVelvet(true);
-
-        function makeDoorDefs() {
-          return `
-<defs>
-  <linearGradient id="gold" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#8a6630"/><stop offset=".22" stop-color="#e8cd8d"/><stop offset=".34" stop-color="#fff2cc"/>
-    <stop offset=".5" stop-color="#c9a257"/><stop offset=".68" stop-color="#8f6b34"/><stop offset=".84" stop-color="#e3c27f"/><stop offset="1" stop-color="#9c7639"/>
-  </linearGradient>
-  <linearGradient id="goldV" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f6e3b0"/><stop offset=".45" stop-color="#c79e55"/><stop offset=".55" stop-color="#9b7537"/><stop offset="1" stop-color="#e5c785"/>
-  </linearGradient>
-  <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#8f6b34"/><stop offset=".35" stop-color="#f4e0ab"/><stop offset=".5" stop-color="#fff4d6"/><stop offset=".7" stop-color="#c49b52"/><stop offset="1" stop-color="#7d5a28"/>
-  </linearGradient>
-  <pattern id="plain" patternUnits="userSpaceOnUse" width="256" height="256"><image href="${plainDataUrl}" width="256" height="256"/></pattern>
-  <pattern id="quilt" patternUnits="userSpaceOnUse" width="224" height="224"><image href="${quiltDataUrl}" width="224" height="224"/></pattern>
-  <filter id="inset" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
-  <filter id="lift" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.2" stdDeviation=".8" flood-color="#120106" flood-opacity=".85"/></filter>
-  <symbol id="corner" viewBox="0 0 70 70" overflow="visible">
-    <g fill="none" stroke="url(#gold)" stroke-width="1.25" stroke-linecap="round">
-      <path d="M3 50 C3 24 24 3 50 3"/>
-      <path d="M50 3 C61 3 67 10 62 16 C59 20 52 18 53 12"/>
-      <path d="M3 50 C3 61 10 67 16 62 C20 59 18 52 12 53"/>
-      <path d="M14 14 C22 22 31 24 42 20 C47 18 50 14 48 10"/>
-      <path d="M14 14 C22 22 24 31 20 42 C18 47 14 50 10 48"/>
-      <path d="M24 24 C30 30 36 34 44 33"/><path d="M24 24 C30 30 34 36 33 44"/>
-    </g>
-    <path d="M5 5 C14 3 21 9 19 19 C9 21 3 14 5 5Z" fill="url(#gold)"/>
-    <path d="M8 8 L17 17" stroke="#5a3a14" stroke-width=".7" opacity=".6"/>
-    <g fill="url(#gold)"><circle cx="31" cy="31" r="2.2"/><circle cx="36" cy="9" r="1.3"/><circle cx="9" cy="36" r="1.3"/><circle cx="45" cy="33" r="1.4"/><circle cx="33" cy="45" r="1.4"/></g>
-  </symbol>
-  <symbol id="ros" viewBox="-8 -8 16 16" overflow="visible">
-    <g fill="url(#gold)"><ellipse cx="0" cy="-4" rx="2" ry="3.4"/><ellipse cx="0" cy="4" rx="2" ry="3.4"/><ellipse cx="-4" cy="0" rx="3.4" ry="2"/><ellipse cx="4" cy="0" rx="3.4" ry="2"/></g>
-    <circle r="1.9" fill="#6e1a2c" stroke="url(#gold)" stroke-width=".8"/>
-  </symbol>
-  <symbol id="finial" viewBox="-12 -34 24 40" overflow="visible">
-    <path d="M0 -32 C1.5 -27 3 -25 3 -23" stroke="url(#gold)" stroke-width="1" fill="none"/>
-    <path d="M0 -24 C5 -18 9 -14 9 -9 C9 -4 5 -2 0 -2 C-5 -2 -9 -4 -9 -9 C-9 -14 -5 -18 0 -24Z" fill="url(#gold)" filter="url(#lift)"/>
-    <path d="M-5 -9 C-3 -14 0 -17 0 -17" stroke="#fff4d0" stroke-width=".9" fill="none" opacity=".7"/>
-    <rect x="-6" y="0" width="12" height="2" rx="1" fill="url(#gold)"/>
-    <circle cx="0" cy="-33" r="1.6" fill="url(#gold)"/>
-  </symbol>
-  <symbol id="loz" viewBox="-30 -30 60 60" overflow="visible">
-    <path d="M0 -26 L16 0 L0 26 L-16 0Z" fill="none" stroke="url(#gold)" stroke-width="1.3"/>
-    <path d="M0 -17 L10 0 L0 17 L-10 0Z" fill="none" stroke="url(#gold)" stroke-width=".8"/>
-    <use href="#ros" x="-7" y="-7" width="14" height="14"/>
-    <g fill="url(#gold)"><circle cx="0" cy="-30" r="1.5"/><circle cx="0" cy="30" r="1.5"/><circle cx="-20" cy="0" r="1.3"/><circle cx="20" cy="0" r="1.3"/></g>
-  </symbol>
-  <symbol id="crest" viewBox="-30 -24 60 30" overflow="visible">
-    <g fill="none" stroke="url(#gold)" stroke-width="1">
-      <path d="M0 4 C-4 -6 -3 -14 0 -20 C3 -14 4 -6 0 4Z" fill="url(#gold)" fill-opacity=".35"/>
-      <path d="M0 4 C-9 -2 -14 -9 -15 -15 C-8 -12 -3 -6 0 4Z"/><path d="M0 4 C9 -2 14 -9 15 -15 C8 -12 3 -6 0 4Z"/>
-      <path d="M0 4 C-14 2 -22 -3 -26 -8"/><path d="M0 4 C14 2 22 -3 26 -8"/>
-    </g>
-    <circle cx="0" cy="6" r="1.8" fill="url(#gold)"/>
-  </symbol>
-</defs>`;
-        }
-
-        function buildDoorSvgMarkup(W, H, mirror) {
-          const phone = W < 340;
-          const m1 = phone ? 9 : 14;
-          const bw = phone ? 16 : 26;
-          const m2 = m1 + bw + 8;
-          const seam = phone ? 5 : 8;
-          const ribbonY = H * 0.46;
-          const bowW = Math.min(window.innerWidth * 0.78, window.innerHeight * 0.5, 480);
-          const bandH = bowW * 0.2044;
-          const gap = Math.max(16, bandH * 0.5 + 14);
-          const fx1 = W - seam - (m2 - m1) - 2;
-          const x0 = m2 + (phone ? 9 : 16), x1 = fx1 - (phone ? 9 : 16);
-          const yTop = m2 + (phone ? 10 : 18), yUpB = ribbonY - gap, yLowT = ribbonY + gap, yBot = H - m2 - (phone ? 10 : 18);
-          const rail = [ribbonY - gap + 6, ribbonY + gap - 6];
-          let g = "";
-
-          g += `<rect width="${W}" height="${H}" fill="url(#plain)"/>`;
-          g += `<rect width="${W}" height="${H}" fill="url(#light)"/>`;
-
-          const R = (x, y, w, h, sw, op = 1, rx = 0) =>
-            `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="none" stroke="url(#goldV)" stroke-width="${sw}" opacity="${op}"/>`;
-          g += `<g filter="url(#lift)">${R(m1, m1, W - m1 - seam + 2, H - 2 * m1, phone ? 2 : 2.6)}${R(m1 + 5, m1 + 5, W - m1 - seam - 8, H - 2 * m1 - 10, 0.8, 0.8)}</g>`;
-          g += `<rect x="${W - 4}" y="0" width="4" height="${H}" fill="url(#goldH)"/>`;
-          g += `<rect x="${W - 5}" y="0" width="1" height="${H}" fill="#1a0207" opacity=".8"/>`;
-
-          const ros = (x, y, s) => `<use href="#ros" x="${(x - s / 2).toFixed(1)}" y="${(y - s / 2).toFixed(1)}" width="${s}" height="${s}"/>`;
-          const rs = phone ? 9 : 13, stepH = phone ? 30 : 44;
-          const bx0 = (m1 + 5 + m2) / 2, bx1 = (fx1 + W - seam - 3) / 2, by0 = bx0, by1 = H - bx0;
-          const nx = Math.max(2, Math.round((bx1 - bx0) / stepH));
-          const ny = Math.max(2, Math.round((by1 - by0) / stepH));
-          let studs = "";
-          for (let i = 0; i <= nx; i++) {
-            const x = bx0 + (bx1 - bx0) * i / nx;
-            studs += ros(x, by0, rs) + ros(x, by1, rs);
-          }
-          for (let j = 1; j < ny; j++) {
-            const y = by0 + (by1 - by0) * j / ny;
-            if (Math.abs(y - ribbonY) < bandH * 0.7) continue;
-            studs += ros(bx0, y, rs) + ros(bx1, y, rs);
-          }
-          g += `<g filter="url(#lift)">${studs}</g>`;
-
-          g += `<g filter="url(#lift)">${R(m2, m2, fx1 - m2, H - 2 * m2, 1.2, 0.9)}</g>`;
-          const cs = phone ? 40 : 66;
-          const corner = (x, y, sx, sy) => `<use href="#corner" width="${cs}" height="${cs}" transform="translate(${x} ${y}) scale(${sx} ${sy})"/>`;
-          g += `<g filter="url(#lift)">${corner(m2 + 3, m2 + 3, 1, 1)}${corner(fx1 - 3, m2 + 3, -1, 1)}${corner(m2 + 3, H - m2 - 3, 1, -1)}${corner(fx1 - 3, H - m2 - 3, -1, -1)}</g>`;
-
-          const upH = yUpB - yTop;
-          const cols = Math.max(1, Math.min(3, Math.round((x1 - x0) / Math.max(170, upH * 1.05))));
-          const cgap = phone ? 10 : 18;
-          const colW = (x1 - x0 - cgap * (cols - 1)) / cols;
-
-          function panel(d, id) {
-            return `<clipPath id="c-${id}"><path d="${d}"/></clipPath>
-              <path d="${d}" fill="url(#quilt)"/>
-              <g clip-path="url(#c-${id})"><path d="${d}" fill="none" stroke="#0b0004" stroke-width="22" opacity=".7" filter="url(#inset)"/></g>
-              <g filter="url(#lift)"><path d="${d}" fill="none" stroke="url(#gold)" stroke-width="${phone ? 4.2 : 5.4}"/>
-              <path d="${d}" fill="none" stroke="#4d0f20" stroke-width="${phone ? 1.8 : 2.4}"/></g>`;
-          }
-
-          for (let k = 0; k < cols; k++) {
-            const ax0 = x0 + k * (colW + cgap), ax1 = ax0 + colW, aw = colW, axm = (ax0 + ax1) / 2;
-            const aTop = yTop + (phone ? 26 : 38);
-            const archH = Math.min(aw * 0.55, (yUpB - aTop) * 0.48);
-            const ys = aTop + archH;
-            const arch = `M${ax0} ${yUpB} L${ax0} ${ys} C${ax0} ${ys - archH * 0.55} ${axm - aw * 0.26} ${aTop + archH * 0.5} ${axm} ${aTop}
-                          C${axm + aw * 0.26} ${aTop + archH * 0.5} ${ax1} ${ys - archH * 0.55} ${ax1} ${ys} L${ax1} ${yUpB} Z`;
-            g += panel(arch, "up" + k);
-            const fs = phone ? 0.8 : 1;
-            g += `<use href="#finial" x="${axm - 12 * fs}" y="${aTop - 36 * fs}" width="${24 * fs}" height="${40 * fs}"/>`;
-            const cw = Math.min(60, aw * 0.4);
-            g += `<use href="#crest" x="${axm - cw / 2}" y="${aTop + archH * 0.28}" width="${cw}" height="${cw / 2}"/>`;
-
-            const r = phone ? 10 : 16, ly0 = yLowT + (phone ? 12 : 18), ly1 = yBot;
-            const low = `M${ax0 + r} ${ly0} L${ax1 - r} ${ly0} A${r} ${r} 0 0 0 ${ax1} ${ly0 + r} L${ax1} ${ly1 - r} A${r} ${r} 0 0 0 ${ax1 - r} ${ly1}
-                         L${ax0 + r} ${ly1} A${r} ${r} 0 0 0 ${ax0} ${ly1 - r} L${ax0} ${ly0 + r} A${r} ${r} 0 0 0 ${ax0 + r} ${ly0} Z`;
-            g += panel(low, "low" + k);
-            const lz = Math.min(phone ? 44 : 64, (ly1 - ly0) * 0.45, aw * 0.45);
-            g += `<g filter="url(#lift)"><use href="#loz" x="${axm - lz / 2}" y="${(ly0 + ly1) / 2 - lz / 2}" width="${lz}" height="${lz}"/></g>`;
-          }
-
-          for (const ry of rail) {
-            g += `<g filter="url(#lift)"><line x1="${x0 - 4}" x2="${x1 + 4}" y1="${ry - 3}" y2="${ry - 3}" stroke="url(#goldH)" stroke-width="1"/>
-                  <line x1="${x0 - 4}" x2="${x1 + 4}" y1="${ry + 3}" y2="${ry + 3}" stroke="url(#goldH)" stroke-width="1"/></g>`;
-            let beads = "";
-            for (let x = x0 + 6; x < x1 - 4; x += phone ? 10 : 12) beads += `<circle cx="${x}" cy="${ry}" r="1.1"/>`;
-            g += `<g fill="url(#gold)" opacity=".85">${beads}</g>`;
-          }
-
-          const hx = W - seam - (phone ? 13 : 20), hh = Math.min(H * 0.16, 140);
-          g += `<g filter="url(#lift)">
-                  <rect x="${hx - 5}" y="${ribbonY - hh / 2 - 14}" width="10" height="14" rx="3" fill="url(#goldV)"/>
-                  <rect x="${hx - 5}" y="${ribbonY + hh / 2}" width="10" height="14" rx="3" fill="url(#goldV)"/>
-                  <rect x="${hx - 2.6}" y="${ribbonY - hh / 2 - 6}" width="5.2" height="${hh + 12}" rx="2.6" fill="url(#goldH)"/>
-                  <circle cx="${hx}" cy="${ribbonY - hh / 2 - 18}" r="2.2" fill="url(#gold)"/><circle cx="${hx}" cy="${ribbonY + hh / 2 + 18}" r="2.2" fill="url(#gold)"/></g>`;
-
-          g += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
-
-          const pre = mirror ? "r-" : "l-";
-          return (makeDoorDefs().replace("</defs>", `
-            <linearGradient id="light" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffb0a0" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
-            <radialGradient id="vig" cx="${W}" cy="${H * 0.46}" r="${Math.max(W * 1.25, H * 0.8)}" gradientUnits="userSpaceOnUse">
-              <stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05000a" stop-opacity=".55"/></radialGradient>
-          </defs>`) + `<g ${mirror ? `transform="translate(${W} 0) scale(-1 1)"` : ""}>${g}</g>`)
-            .replace(/id="([^"]+)"/g, `id="${pre}$1"`).replace(/url\(#/g, `url(#${pre}`).replace(/href="#/g, `href="#${pre}`);
-        }
-
-        function drawAndRasterizeDoor(svgEl, canvasEl, boxEl, W, H, mirror) {
-          const inner = buildDoorSvgMarkup(W, H, mirror);
-          svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
-          svgEl.innerHTML = inner;
-
-          const dpr = Math.min(isMobile ? 1.5 : 2, window.devicePixelRatio || 1);
-          const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
-          const blob = new Blob([fullSvg], { type: "image/svg+xml;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const img = new Image();
-          img.onload = () => {
-            try {
-              canvasEl.width = Math.round(W * dpr);
-              canvasEl.height = Math.round(H * dpr);
-              const ctx = canvasEl.getContext("2d");
-              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-              ctx.clearRect(0, 0, W, H);
-              ctx.drawImage(img, 0, 0, W, H);
-              boxEl.classList.add("is-rasterized");
-            } catch {}
-            URL.revokeObjectURL(url);
-          };
-          img.onerror = () => {
-            boxEl.classList.remove("is-rasterized");
-            URL.revokeObjectURL(url);
-          };
-          img.src = url;
-        }
+        let plainSrc = buildProceduralVelvetCanvas(false);
+        let quiltSrc = buildProceduralVelvetCanvas(true);
+        const proceduralSatin = buildProceduralSatinCanvas();
 
         function drawAllDoors() {
           const dW = Math.ceil(window.innerWidth / 2);
           const dH = window.innerHeight;
-          drawAndRasterizeDoor($("doorL"), $("doorCanvasL"), $("doorBoxL"), dW, dH, false);
-          drawAndRasterizeDoor($("doorR"), $("doorCanvasR"), $("doorBoxR"), dW, dH, true);
+          drawMughalDoorCanvas($("doorCanvasL"), dW, dH, false, plainSrc, quiltSrc);
+          drawMughalDoorCanvas($("doorCanvasR"), dW, dH, true, plainSrc, quiltSrc);
         }
 
-        /* ===================================================================
-           3D WEBGL SATIN RIBBON + GPU-ONLY SHADOW (ZERO 2D CANVAS, ZERO GC CHURN)
-           =================================================================== */
         const cv = $("silk");
         const intro = $("intro");
         const grab = $("grab");
@@ -1607,15 +1630,25 @@
           ry = H * 0.46;
           BW = Math.min(W * 0.78, H * 0.5, 480);
           w = BW * 0.2044;
-          seg = isMobile ? 11 : Math.max(6, Math.min(9, W / 120));
-          PULL_PX = Math.max(84, Math.min(128, BW * 0.36));
+          seg = isMobile ? 12 : Math.max(6, Math.min(9, W / 120));
+          PULL_PX = Math.max(76, Math.min(126, BW * 0.34));
           cv.width = Math.round(W * DPR);
           cv.height = Math.round(H * DPR);
         }
 
-        let gl = null, prog, buf, loc = {};
-        /* Pre-allocated scratch buffer (up to 400 vertices * 11 floats) to eliminate per-frame GC pauses */
-        let vData = new Float32Array(400 * 11);
+        let gl = null, prog, buf, tex, loc = {};
+        /* One packed vertex buffer for ALL pieces per frame => zero GPU stalls on mobile */
+        let vData = new Float32Array(1200 * 11);
+
+        function uploadSatinTexture(src) {
+          if (!gl || !tex) return;
+          const texCanvas = document.createElement("canvas");
+          texCanvas.width = 512; texCanvas.height = 128;
+          texCanvas.getContext("2d").drawImage(src, 0, 0, 512, 128);
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texCanvas);
+          gl.generateMipmap(gl.TEXTURE_2D);
+        }
 
         function initGL(satinSource) {
           gl = cv.getContext("webgl", { antialias: !isMobile, premultipliedAlpha: true, alpha: true, depth: true, powerPreference: "high-performance" });
@@ -1633,8 +1666,8 @@
               float across = abs(vUV.y * 2.0 - 1.0);
               if (uNotch > 0.0 && vEnd < uNotch * (1.0 - across)) discard;
               if (uShadow > 0.5) {
-                float edge = 1.0 - smoothstep(0.68, 1.0, across);
-                float a = 0.36 * edge;
+                float edge = 1.0 - smoothstep(0.66, 1.0, across);
+                float a = 0.34 * edge;
                 gl_FragColor = vec4(0.015 * a, 0.0, 0.006 * a, a);
                 return;
               }
@@ -1667,7 +1700,6 @@
 
           buf = gl.createBuffer();
           gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.bufferData(gl.ARRAY_BUFFER, vData.byteLength, gl.DYNAMIC_DRAW);
 
           const S = 44;
           gl.enableVertexAttribArray(loc.aPos); gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, S, 0);
@@ -1676,18 +1708,13 @@
           gl.enableVertexAttribArray(loc.aAO);  gl.vertexAttribPointer(loc.aAO, 1, gl.FLOAT, false, S, 32);
           gl.enableVertexAttribArray(loc.aEnd); gl.vertexAttribPointer(loc.aEnd, 1, gl.FLOAT, false, S, 36);
 
-          const texCanvas = document.createElement("canvas");
-          texCanvas.width = 512; texCanvas.height = 128;
-          texCanvas.getContext("2d").drawImage(satinSource, 0, 0, 512, 128);
-
-          const tex = gl.createTexture();
+          tex = gl.createTexture();
           gl.bindTexture(gl.TEXTURE_2D, tex);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texCanvas);
-          gl.generateMipmap(gl.TEXTURE_2D);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          uploadSatinTexture(satinSource);
 
           gl.enable(gl.DEPTH_TEST);
           gl.depthFunc(gl.LEQUAL);
@@ -1708,17 +1735,25 @@
           gl.uniform2f(loc.uRes, W, H);
 
           const tileW = w * 600 / 197;
+          let totalVerts = 0;
+          for (const pc of pieces) if (pc.P.length >= 2) totalVerts += pc.P.length * 2;
+          if (totalVerts === 0) return;
+
+          if (totalVerts * 11 > vData.length) {
+            vData = new Float32Array(totalVerts * 11 * 2);
+          }
+
+          const draws = [];
+          let vOffset = 0;
+
           for (const pc of pieces) {
             const P = pc.P, N = P.length;
             if (N < 2) continue;
-            const needed = N * 22;
-            if (needed > vData.length) {
-              vData = new Float32Array(needed * 2);
-              gl.bufferData(gl.ARRAY_BUFFER, vData.byteLength, gl.DYNAMIC_DRAW);
-            }
             let total = 0;
             for (let i = 1; i < N; i++) total += Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y, P[i].z - P[i - 1].z);
             let along = 0;
+            const startVert = vOffset;
+
             for (let i = 0; i < N; i++) {
               const p = P[i], a = P[Math.max(0, i - 1)], b = P[Math.min(N - 1, i + 1)];
               if (i) along += Math.hypot(p.x - P[i - 1].x, p.y - P[i - 1].y, p.z - P[i - 1].z);
@@ -1735,7 +1770,8 @@
               const q0 = proj(p.x - bx * hw, p.y - by * hw, p.z - bz * hw);
               const q1 = proj(p.x + bx * hw, p.y + by * hw, p.z + bz * hw);
               const z0 = p.z - bz * hw, z1 = p.z + bz * hw, u = p.u / tileW, end = total - along;
-              const o = i * 22;
+
+              const o = vOffset * 11;
               vData[o] = q0[0]; vData[o + 1] = q0[1]; vData[o + 2] = z0;
               vData[o + 3] = u; vData[o + 4] = 0;
               vData[o + 5] = nx; vData[o + 6] = ny; vData[o + 7] = nz;
@@ -1745,24 +1781,33 @@
               vData[o + 14] = u; vData[o + 15] = 1;
               vData[o + 16] = nx; vData[o + 17] = ny; vData[o + 18] = nz;
               vData[o + 19] = p.ao; vData[o + 20] = end; vData[o + 21] = 0;
+
+              vOffset += 2;
             }
+            draws.push({ start: startVert, count: N * 2, notch: pc.notch ? pc.w * 0.42 : 0 });
+          }
 
-            gl.bufferSubData(gl.ARRAY_BUFFER, 0, vData.subarray(0, needed));
-            gl.uniform1f(loc.uNotch, pc.notch ? pc.w * 0.42 : 0);
+          /* Single buffer upload for the entire frame */
+          gl.bufferData(gl.ARRAY_BUFFER, vData.subarray(0, vOffset * 11), gl.STREAM_DRAW);
 
-            /* Pass 1: Soft GPU shadow behind the ribbon */
-            gl.depthMask(false);
-            gl.uniform1f(loc.uShadow, 1.0);
-            gl.uniform2f(loc.uOffset, 5.0, 9.0);
-            gl.uniform1f(loc.uZShift, 0.08);
-            gl.drawArrays(gl.TRIANGLE_STRIP, 0, N * 2);
+          /* Pass 1: Soft GPU shadow */
+          gl.depthMask(false);
+          gl.uniform1f(loc.uShadow, 1.0);
+          gl.uniform2f(loc.uOffset, 5.0, 9.0);
+          gl.uniform1f(loc.uZShift, 0.08);
+          for (let i = 0; i < draws.length; i++) {
+            gl.uniform1f(loc.uNotch, draws[i].notch);
+            gl.drawArrays(gl.TRIANGLE_STRIP, draws[i].start, draws[i].count);
+          }
 
-            /* Pass 2: Lit satin ribbon */
-            gl.depthMask(true);
-            gl.uniform1f(loc.uShadow, 0.0);
-            gl.uniform2f(loc.uOffset, 0.0, 0.0);
-            gl.uniform1f(loc.uZShift, 0.0);
-            gl.drawArrays(gl.TRIANGLE_STRIP, 0, N * 2);
+          /* Pass 2: Lit satin ribbon */
+          gl.depthMask(true);
+          gl.uniform1f(loc.uShadow, 0.0);
+          gl.uniform2f(loc.uOffset, 0.0, 0.0);
+          gl.uniform1f(loc.uZShift, 0.0);
+          for (let i = 0; i < draws.length; i++) {
+            gl.uniform1f(loc.uNotch, draws[i].notch);
+            gl.drawArrays(gl.TRIANGLE_STRIP, draws[i].start, draws[i].count);
           }
         }
 
@@ -1781,7 +1826,7 @@
           const breathe = 1 + 0.01 * Math.sin(t * 1.25);
           const Lx = BW * 0.45 * (1 - kk) * breathe, Rz = BW * 0.1 * (1 - 0.6 * kk);
           if (Lx > 3) {
-            const loopSegs = isMobile ? 38 : 54;
+            const loopSegs = isMobile ? 36 : 54;
             for (const s of [-1, 1]) {
               const P = [], per = Math.PI * Lx * 0.62;
               const lift = s < 0 ? 0.2 : 0.15;
@@ -1895,7 +1940,7 @@
 
         function stepSim(dt) {
           const g = 1650 * Math.max(0.75, H / 820);
-          const iters = isMobile ? 6 : 10;
+          const iters = isMobile ? 5 : 9;
           tSim += dt;
           for (const c of chains) {
             c.amp = Math.min(1.3, c.amp + dt * 1.1);
@@ -1989,7 +2034,7 @@
         }
 
         function openDoors(delay, instant) {
-          if (instant || prefersReducedMotion) {
+          if (instant) {
             isOpened = true;
             state = "gone";
             clearRibbon();
@@ -2009,14 +2054,14 @@
           later(() => {
             intro.classList.add("is-fading");
             unlockScroll();
-          }, delay + 1200);
+          }, delay + 1250);
 
           later(() => {
             isOpened = true;
             intro.classList.add("is-gone");
             state = "gone";
             clearRibbon();
-          }, delay + 1800);
+          }, delay + 1850);
         }
 
         function loosen() {
@@ -2048,8 +2093,8 @@
                 }
               }
             }
-          }, 500);
-          openDoors(300, false);
+          }, 480);
+          openDoors(320, false);
         }
 
         function untie(instant) {
@@ -2060,9 +2105,16 @@
           intro.classList.remove("is-idle", "is-dragging");
           intro.classList.add("is-untying");
 
-          if (instant || !gl || prefersReducedMotion) {
+          if (instant) {
             clearRibbon();
             openDoors(0, true);
+            return;
+          }
+
+          /* Even if WebGL is unavailable, still animate the doors swinging open */
+          if (!gl) {
+            clearRibbon();
+            openDoors(100, false);
             return;
           }
 
@@ -2075,7 +2127,7 @@
             pullFrom: { ...pull },
             pullTo,
             start: performance.now(),
-            dur: 800 * (1 - k * 0.55),
+            dur: 760 * (1 - k * 0.55),
             ease: (q) => q * q * (2.2 - 1.2 * q),
             done: loosen
           };
@@ -2118,7 +2170,7 @@
             pullFrom: { ...pull },
             pullTo: { x: 0, y: 0 },
             start: performance.now(),
-            dur: 580,
+            dur: 560,
             ease: (q) => 1 - Math.pow(1 - q, 3) * Math.cos(q * 5.5),
             done: () => intro.classList.add("is-idle")
           };
@@ -2142,9 +2194,24 @@
           });
         }
 
-        /* Boot textures, doors & WebGL ribbon */
+        /* 0ms BOOT: Draw doors & start WebGL immediately with procedural textures */
         layoutRibbon();
         drawAllDoors();
+        if (initGL(proceduralSatin)) {
+          last = performance.now();
+          t0 = last;
+          requestAnimationFrame(frame);
+        }
+
+        /* Background upgrade: if real .webp textures exist in repo, swap them in smoothly */
+        const loadOptImg = (src, cb) => {
+          const im = new Image();
+          im.onload = () => { if (im.naturalWidth > 0) cb(im); };
+          im.src = src;
+        };
+        loadOptImg("velvet-plain.webp", (im) => { plainSrc = im; if (state === "tied") drawAllDoors(); });
+        loadOptImg("velvet.webp", (im) => { quiltSrc = im; if (state === "tied") drawAllDoors(); });
+        loadOptImg("band-tile.webp", (im) => { uploadSatinTexture(im); });
 
         let resizeTimer;
         window.addEventListener("resize", () => {
@@ -2155,26 +2222,6 @@
               drawAllDoors();
             }
           }, 140);
-        });
-
-        Promise.all([
-          loadImageAsDataURL("velvet-plain.webp", () => plainDataUrl),
-          loadImageAsDataURL("velvet.webp", () => quiltDataUrl),
-          loadSatinSource("band-tile.webp")
-        ]).then(([pUrl, qUrl, satinSrc]) => {
-          plainDataUrl = pUrl;
-          quiltDataUrl = qUrl;
-          if (state === "tied") drawAllDoors();
-
-          let ok = false;
-          try { ok = initGL(satinSrc); } catch { ok = false; gl = null; }
-          if (!ok) {
-            intro.classList.add("no-gl");
-            return;
-          }
-          last = performance.now();
-          t0 = last;
-          requestAnimationFrame(frame);
         });
 
         /* ===================================================================
